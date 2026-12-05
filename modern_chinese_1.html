@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時代華語 Modern Chinese 1 — Interactive Mandarin Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A6E1EC'/%3E%3Cstop offset='100%25' stop-color='%2356C1D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23sky)'/%3E%3Cpath d='M0 44 Q24 30 64 46 L64 64 L0 64 Z' fill='%23162844'/%3E%3Cpath d='M0 54 Q34 45 64 56 L64 64 L0 64 Z' fill='%234AB8CE'/%3E%3Crect x='47' y='19' width='7' height='34' rx='1' fill='%231E3A5F' stroke='%239FE8F5' stroke-width='0.8'/%3E%3Cline x1='50.5' y1='13' x2='50.5' y2='19' stroke='%23FFF59D' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='12' r='8.5' fill='%23634832' stroke='%23D7CCC8' stroke-width='1.5'/%3E%3Ctext x='32' y='16' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='11' font-weight='bold'%3E1%3C/text%3E%3Ctext x='27' y='34' text-anchor='middle' fill='%23FFFFFF' stroke='%230F4C5C' stroke-width='0.7' font-family='sans-serif' font-size='12' font-weight='900'%3E時代華語%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --bg-cream: #F3EFEA;
+      --bg-card: #FFFFFF;
+      --jade-50: #F0F9F6;
+      --jade-100: #D9F0E8;
+      --jade-200: #B5E0D2;
+      --jade-500: #1D7A68;
+      --jade-600: #166354;
+      --jade-700: #114E42;
+      --jade-900: #092E27;
+      --vermilion-50: #FFF4F2;
+      --vermilion-100: #FFE4DF;
+      --vermilion-500: #E04F3E;
+      --vermilion-600: #C73B2B;
+      --amber-100: #FEF3C7;
+      --amber-600: #D97706;
+      --emerald-50: #ECFDF5;
+      --emerald-500: #10B981;
+      --emerald-700: #047857;
+      --stone-100: #F5F5F4;
+      --stone-200: #E7E5E4;
+      --stone-300: #D6D3D1;
+      --stone-400: #A8A29E;
+      --stone-500: #78716C;
+      --stone-600: #57534E;
+      --stone-700: #44403C;
+      --stone-800: #292524;
+      --stone-900: #1C1917;
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --header-h: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      color: var(--stone-800);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--stone-200);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      color: var(--stone-700);
+      background: var(--stone-100);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 46px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #A6E1EC 0%, #56C1D6 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1.5px solid #45B1C7;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .logo-badge img,
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--stone-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .book-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--jade-100);
+      color: var(--jade-700);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--stone-500);
+      white-space: nowrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .speed-switch {
+      display: flex;
+      background: var(--bg-cream);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--stone-200);
+      flex-shrink: 0;
+    }
+
+    .speed-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--stone-600);
+      white-space: nowrap;
+    }
+
+    .speed-btn.active {
+      background: var(--jade-600);
+      color: #fff;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hud-level {
+      background: var(--jade-50);
+      color: var(--jade-700);
+      border: 1px solid var(--jade-200);
+    }
+
+    .hud-streak {
+      background: var(--vermilion-50);
+      color: var(--vermilion-600);
+      border: 1px solid var(--vermilion-100);
+    }
+
+    .hud-xp {
+      background: var(--amber-100);
+      color: var(--amber-600);
+      position: relative;
+    }
+
+    /* Main Layout */
+    .workspace {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 55;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--stone-200);
+      height: calc(100vh - var(--header-h));
+      position: sticky;
+      top: var(--header-h);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 60;
+    }
+
+    .sidebar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--stone-200);
+      background: var(--bg-cream);
+      flex-shrink: 0;
+    }
+
+    .sidebar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--stone-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--jade-600);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .lesson-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px calc(36px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--stone-200);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lesson-btn:hover {
+      background: var(--bg-cream);
+    }
+
+    .lesson-btn.active {
+      background: var(--jade-600);
+      color: #fff;
+      border-color: var(--jade-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lesson-btn.all-btn {
+      background: var(--jade-50);
+      border-color: var(--jade-200);
+    }
+
+    .lesson-btn.all-btn.active {
+      background: var(--jade-600);
+      border-color: var(--jade-600);
+    }
+
+    .l-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--jade-700);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lesson-btn.active .l-num {
+      color: var(--jade-100);
+    }
+
+    .l-tc {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--stone-900);
+    }
+
+    .lesson-btn.active .l-tc {
+      color: #fff;
+    }
+
+    .l-en {
+      font-size: 11px;
+      color: var(--stone-500);
+    }
+
+    .lesson-btn.active .l-en {
+      color: var(--jade-100);
+    }
+
+    .l-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--stone-100);
+      color: var(--stone-700);
+      flex-shrink: 0;
+    }
+
+    .lesson-btn.active .l-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .lesson-btn .l-badge.done {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+
+    .lesson-btn.active .l-badge.done {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 22px 24px calc(104px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .studio-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--stone-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--stone-400);
+    }
+
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--stone-200);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tag-lesson {
+      background: var(--jade-600);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-mastery {
+      background: var(--jade-50);
+      color: var(--jade-700);
+      border: 1px solid var(--jade-200);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-topic {
+      font-size: 12px;
+      color: var(--stone-500);
+      font-weight: 600;
+    }
+
+    .hero-title-tc {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--stone-900);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title-en {
+      font-size: 15px;
+      color: var(--stone-600);
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-jade {
+      background: var(--jade-600);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-jade:hover {
+      background: var(--jade-700);
+    }
+
+    .btn-jade-soft {
+      background: var(--jade-50);
+      color: var(--jade-700);
+      border: 1px solid var(--jade-200);
+    }
+
+    .btn-jade-soft:hover {
+      background: var(--jade-100);
+    }
+
+    .btn-vermilion {
+      background: var(--vermilion-500);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-vermilion:hover {
+      background: var(--vermilion-600);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--stone-700);
+      border: 1px solid var(--stone-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-cream);
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      background: #fff;
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--stone-200);
+      box-shadow: var(--shadow-sm);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: max-content;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--stone-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-cream);
+    }
+
+    .tab-btn.active {
+      background: var(--jade-600);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Card Containers & Grids */
+    .panel {
+      background: #fff;
+      border: 1px solid var(--stone-200);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--stone-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--stone-300);
+      font-size: 13px;
+      min-width: 200px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--jade-500);
+    }
+
+    /* 3D Flashcard */
+    .flashcard-wrap {
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      min-height: 350px;
+      display: grid;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard-inner {
+      grid-area: 1 / 1;
+      display: grid;
+      width: 100%;
+      min-height: 350px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard-front {
+      background: #fff;
+      border: 2px solid var(--stone-200);
+    }
+
+    .flashcard-front.mastered {
+      border-color: var(--emerald-500);
+    }
+
+    .flashcard-back {
+      background: var(--jade-900);
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .fc-word-tc {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--stone-900);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .fc-word-py {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--jade-600);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .fc-word-zy {
+      font-size: 15px;
+      color: var(--vermilion-600);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .fc-example-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    /* Vocab List Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-item-card {
+      background: #fff;
+      border: 1px solid var(--stone-200);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-item-card.mastered {
+      border-color: var(--emerald-500);
+      background: #F6FEF9;
+    }
+
+    /* Pronunciation Grids */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .tone-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--stone-200);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tone-card:hover {
+      border-color: var(--jade-500);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bopo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+    }
+
+    .bopo-btn {
+      background: var(--bg-cream);
+      border: 1px solid var(--stone-200);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .bopo-btn:hover {
+      background: var(--jade-50);
+      border-color: var(--jade-500);
+    }
+
+    .sandhi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    /* Lesson Pronunciation Practice Studio */
+    .pron-studio-card {
+      background: linear-gradient(135deg, var(--jade-50) 0%, #FFFFFF 100%);
+      border: 2px solid var(--jade-200);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .syllable-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .syllable-pill {
+      background: #fff;
+      border: 1px solid var(--stone-200);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 72px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tone-badge-1 { color: #1D7A68; background: #F0F9F6; }
+    .tone-badge-2 { color: #0284C7; background: #F0F9FF; }
+    .tone-badge-3 { color: #D97706; background: #FFFBEB; }
+    .tone-badge-4 { color: #E04F3E; background: #FFF4F2; }
+    .tone-badge-5 { color: #64748B; background: #F1F5F9; }
+
+    .mic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--vermilion-500);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mic-btn:hover {
+      background: var(--vermilion-600);
+    }
+
+    .mic-btn.recording {
+      background: #DC2626;
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes pulseMic {
+      0% { box-shadow: 0 0 0 0 rgba(224, 79, 62, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(224, 79, 62, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(224, 79, 62, 0); }
+    }
+
+    .pron-feedback-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      border: 1px solid var(--stone-200);
+      background: #fff;
+    }
+
+    .pron-feedback-box.pass {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+      color: var(--emerald-700);
+    }
+
+    .pron-feedback-box.retry {
+      background: var(--amber-100);
+      border-color: var(--amber-600);
+      color: var(--stone-800);
+    }
+
+    /* Reading Dialogue */
+    .dialogue-line {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-ivory);
+      border: 1px solid var(--stone-200);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .speaker-pill {
+      background: var(--jade-100);
+      color: var(--jade-800);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .clickable-word {
+      cursor: pointer;
+      border-bottom: 1px dashed var(--jade-500);
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+
+    .clickable-word:hover {
+      background: var(--amber-100);
+      color: var(--jade-800);
+    }
+
+    /* Grammar & Sentence Builder */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .sentence-box {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--stone-200);
+      background: var(--bg-ivory);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sentence-box.correct {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+    }
+
+    .sentence-box.wrong {
+      border-color: var(--vermilion-500);
+      background: var(--vermilion-50);
+    }
+
+    .dropzone {
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px dashed var(--stone-300);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tile-chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tile-pool {
+      background: #fff;
+      color: var(--stone-900);
+      border: 1px solid var(--stone-300);
+    }
+
+    .tile-pool:hover {
+      background: var(--bg-cream);
+    }
+
+    .tile-selected {
+      background: var(--jade-600);
+      color: #fff;
+    }
+
+    /* Quiz Arena */
+    .quiz-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .quiz-mode-card {
+      padding: 22px;
+      border-radius: 18px;
+      border: 2px solid var(--stone-200);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--stone-200);
+      background: #fff;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--stone-800);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--bg-cream);
+    }
+
+    .quiz-option.opt-correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+      color: var(--emerald-700);
+    }
+
+    .quiz-option.opt-wrong {
+      background: var(--vermilion-50);
+      border-color: var(--vermilion-500);
+      color: var(--vermilion-600);
+    }
+
+    /* Progress KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--stone-200);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      right: 20px;
+      z-index: 60;
+      background: var(--stone-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* Responsive Mobile Drawer */
+    @media (max-width: 960px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        height: 100dvh;
+        padding-top: env(safe-area-inset-top, 0px);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow-md);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .main-area {
+        padding: 18px 18px calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .brand-group {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .hud-group {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid var(--stone-100);
+        overflow-x: auto;
+      }
+
+      .main-area {
+        padding: 14px 12px calc(88px + env(safe-area-inset-bottom, 0px));
+        gap: 16px;
+      }
+
+      .hero-card {
+        padding: 16px;
+      }
+
+      .hero-title-tc {
+        font-size: 22px;
+      }
+
+      .flashcard-scene,
+      .flashcard-inner {
+        min-height: 310px;
+      }
+
+      .flashcard-face {
+        padding: 18px;
+      }
+
+      .fc-word-tc {
+        font-size: 44px;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header id="topHeader" class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="menuToggleBtn" class="menu-toggle" aria-label="Open Lesson Menu">☰</button>
+        <div class="logo-badge" title="時代華語 Modern Chinese 1">
+          <img src="20210621151708_pic.jpg" alt="時代華語 Modern Chinese 1 Cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;" viewBox="0 0 88 108" xmlns="http://www.w3.org/2000/svg" aria-label="時代華語 Modern Chinese 1 Icon">
+            <defs>
+              <linearGradient id="coverSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#BCE9F2" />
+                <stop offset="55%" stop-color="#6AC8DB" />
+                <stop offset="100%" stop-color="#48B2C8" />
+              </linearGradient>
+            </defs>
+            <rect width="88" height="108" fill="url(#coverSky)" />
+            <polygon points="0,0 88,0 44,24" fill="#FFFFFF" opacity="0.45" />
+            <!-- Book 1 Brown Circle Badge -->
+            <circle cx="44" cy="14" r="9" fill="#634832" stroke="#D9CFC1" stroke-width="1.8" />
+            <text x="44" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1</text>
+            <!-- Title 時代華語 -->
+            <text x="44" y="36" text-anchor="middle" fill="#FFFFFF" stroke="#155E75" stroke-width="0.8" font-size="14" font-weight="900">時代華語</text>
+            <text x="44" y="45" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-weight="700">Modern Chinese</text>
+            <!-- Night City Arc -->
+            <path d="M0 64 Q36 46 88 68 L88 108 L0 108 Z" fill="#14243B" />
+            <!-- Taipei 101 Silhouette -->
+            <rect x="65" y="45" width="9" height="44" rx="1" fill="#1E3F5A" stroke="#8CE0F0" stroke-width="0.9" />
+            <rect x="67" y="38" width="5" height="7" fill="#2A587A" />
+            <line x1="69.5" y1="31" x2="69.5" y2="38" stroke="#FEF08A" stroke-width="1.5" />
+            <circle cx="69.5" cy="31" r="1.6" fill="#FEF08A" />
+            <!-- Foreground Teal Wave -->
+            <path d="M0 86 Q46 72 88 88 L88 108 L0 108 Z" fill="#52C1D6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>時代華語</span>
+            <span class="book-pill">Book 1</span>
+          </div>
+          <div class="brand-sub">Modern Chinese 1 • Traditional Mandarin (zh-TW)</div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="speed-switch" title="Speech Synthesis Speed">
+          <button id="speedNormalBtn" class="speed-btn active">1.0x</button>
+          <button id="speedSlowBtn" class="speed-btn">0.65x</button>
+        </div>
+        <div class="hud-pill hud-level" title="Learner Level">🎓 Lv.<span id="hudLevel">1</span></div>
+        <div class="hud-pill hud-streak" title="Study Streak">🔥 <span id="hudStreak">1</span>d</div>
+        <div class="hud-pill hud-xp" title="Total XP">⭐ <span id="hudXP">0</span> XP</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar: Lessons 1-15 + All Lessons Review -->
+    <aside id="lessonSidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-meta">
+          <span style="color: var(--jade-700);">CURRICULUM 目錄</span>
+          <span id="sidebarPctText">0% Mastered</span>
+        </div>
+        <div class="progress-track">
+          <div id="sidebarPctBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div id="lessonList" class="lesson-list"></div>
+    </aside>
+
+    <!-- Main Learning Area -->
+    <main class="main-area">
+      <!-- Lesson Hero Banner -->
+      <section class="hero-card">
+        <div>
+          <div class="hero-tags">
+            <span id="heroBadge" class="tag-lesson">第 1 課</span>
+            <span id="heroMastery" class="tag-mastery">0% Mastered</span>
+            <span id="heroTopic" class="tag-topic">Greetings &amp; Introductions</span>
+          </div>
+          <h1 id="heroTitleTC" class="hero-title-tc">新同學</h1>
+          <p id="heroTitleEN" class="hero-title-en">The New Classmate</p>
+        </div>
+        <div class="hero-actions">
+          <button id="listenTitleBtn" class="btn btn-jade-soft">🔊 Listen Title</button>
+          <button id="quickQuizBtn" class="btn btn-vermilion">🎯 Lesson Quiz</button>
+        </div>
+      </section>
+
+      <!-- 6 Learning Module Tabs -->
+      <nav class="tab-bar" id="tabBar">
+        <button class="tab-btn active" data-tab="vocab">🗂️ 生詞學習 Vocab</button>
+        <button class="tab-btn" data-tab="pronunciation">🎙️ 發音與聲調 Tones</button>
+        <button class="tab-btn" data-tab="reading">📖 對話與閱讀 Read</button>
+        <button class="tab-btn" data-tab="grammar">🧩 造句工坊 Sentences</button>
+        <button class="tab-btn" data-tab="quiz">🏆 闖關測驗 Quiz</button>
+        <button class="tab-btn" data-tab="progress">📊 學習進度 Stats</button>
+      </nav>
+
+      <!-- Active Module Content -->
+      <div id="moduleContainer"></div>
+
+      <!-- Studio Footer Spacer -->
+      <footer class="studio-footer">
+        <span>時代華語 Modern Chinese 1 • Interactive Mandarin Studio (zh-TW)</span>
+        <span>Lessons 1–15 • Traditional Characters, Pinyin &amp; Zhuyin</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Word Detail Popup Modal -->
+  <div id="wordModal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeModalBtn" style="position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; background:var(--stone-100); font-weight:800;">✕</button>
+      <div id="wordModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA: 時代華語 MODERN CHINESE 1 (LESSONS 1-15)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 1,
+        badge: "第 1 課",
+        titleTC: "新同學",
+        titleEN: "The New Classmate",
+        topic: "Greetings, Names & Nationalities",
+        vocab: [
+          { id: "1-1", tc: "你好", py: "nǐ hǎo", zy: "ㄋㄧˇ ㄏㄠˇ", pos: "IE", en: "hello; how do you do", exTC: "你好！我叫林友美。", exPY: "Nǐ hǎo! Wǒ jiào Lín Yǒuměi.", exEN: "Hello! My name is Lin Youmei." },
+          { id: "1-2", tc: "請問", py: "qǐngwèn", zy: "ㄑㄧㄥˇ ㄨㄣˋ", pos: "V", en: "excuse me; may I ask", exTC: "請問，你貴姓？", exPY: "Qǐngwèn, nǐ guìxìng?", exEN: "Excuse me, what is your honorable surname?" },
+          { id: "1-3", tc: "貴姓", py: "guìxìng", zy: "ㄍㄨㄟˋ ㄒㄧㄥˋ", pos: "N", en: "your surname (polite)", exTC: "王先生，請問您貴姓？", exPY: "Wáng xiānsheng, qǐngwèn nín guìxìng?", exEN: "Mr. Wang, may I ask your surname?" },
+          { id: "1-4", tc: "姓", py: "xìng", zy: "ㄒㄧㄥˋ", pos: "V/N", en: "to be surnamed; surname", exTC: "我姓陳，叫陳大文。", exPY: "Wǒ xìng Chén, jiào Chén Dàwén.", exEN: "My surname is Chen, called Chen Dawen." },
+          { id: "1-5", tc: "叫", py: "jiào", zy: "ㄐㄧㄠˋ", pos: "V", en: "to be called", exTC: "他叫什麼名字？", exPY: "Tā jiào shénme míngzi?", exEN: "What is his name?" },
+          { id: "1-6", tc: "名字", py: "míngzi", zy: "ㄇㄧㄥˊ ㄗ˙", pos: "N", en: "name", exTC: "你的中文名字很好聽。", exPY: "Nǐ de Zhōngwén míngzi hěn hǎotīng.", exEN: "Your Chinese name sounds very nice." },
+          { id: "1-7", tc: "哪國人", py: "nǎ guó rén", zy: "ㄋㄚˇ ㄍㄨㄛˊ ㄖㄣˊ", pos: "Qw", en: "what nationality", exTC: "請問你是哪國人？", exPY: "Qǐngwèn nǐ shì nǎ guó rén?", exEN: "Excuse me, what nationality are you?" },
+          { id: "1-8", tc: "認識", py: "rènshi", zy: "ㄖㄣˋ ㄕ˙", pos: "V", en: "to know; to meet", exTC: "很高興認識你！", exPY: "Hěn gāoxìng rènshi nǐ!", exEN: "Very nice to meet you!" },
+          { id: "1-9", tc: "高興", py: "gāoxìng", zy: "ㄍㄠ ㄒㄧㄥˋ", pos: "Vs", en: "happy; glad", exTC: "認識新同學，我很高興。", exPY: "Rènshi xīn tóngxué, wǒ hěn gāoxìng.", exEN: "I am very happy to meet new classmates." },
+          { id: "1-10", tc: "同學", py: "tóngxué", zy: "ㄊㄨㄥˊ ㄒㄩㄝˊ", pos: "N", en: "classmate", exTC: "我們都是中文班的同學。", exPY: "Wǒmen dōu shì Zhōngwén bān de tóngxué.", exEN: "We are all classmates in the Chinese class." }
+        ],
+        reading: {
+          titleTC: "自我介紹",
+          titlePY: "Zìwǒ Jièshào",
+          titleEN: "Self-Introduction",
+          lines: [
+            { sp: "大文", tc: "你好！請問你貴姓？", py: "Nǐ hǎo! Qǐngwèn nǐ guìxìng?", zy: "ㄋㄧˇ ㄏㄠˇ！ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧˇ ㄍㄨㄟˋ ㄒㄧㄥˋ？", en: "Hello! May I ask your surname?" },
+            { sp: "友美", tc: "你好！我姓林，叫林友美。你呢？", py: "Nǐ hǎo! Wǒ xìng Lín, jiào Lín Yǒuměi. Nǐ ne?", zy: "ㄋㄧˇ ㄏㄠˇ！ㄨㄛˇ ㄒㄧㄥˋ ㄌㄧㄣˊ，ㄐㄧㄠˋ ㄌㄧㄣˊ ㄧㄡˇ ㄇㄟˇ。ㄋㄧˇ ㄋㄜ˙？", en: "Hello! My surname is Lin, called Lin Youmei. And you?" },
+            { sp: "大文", tc: "我姓陳，叫陳大文。你是哪國人？", py: "Wǒ xìng Chén, jiào Chén Dàwén. Nǐ shì nǎ guó rén?", zy: "ㄨㄛˇ ㄒㄧㄥˋ ㄔㄣˊ，ㄐㄧㄠˋ ㄔㄣˊ ㄉㄚˋ ㄨㄣˊ。ㄋㄧˇ ㄕˋ ㄋㄚˇ ㄍㄨㄛˊ ㄖㄣˊ？", en: "My surname is Chen, called Chen Dawen. What country are you from?" },
+            { sp: "友美", tc: "我是日本人。你也是日本人嗎？", py: "Wǒ shì Rìběn rén. Nǐ yě shì Rìběn rén ma?", zy: "ㄨㄛˇ ㄕˋ ㄖˋ ㄅㄣˇ ㄖㄣˊ。ㄋㄧˇ ㄧㄝˇ ㄕˋ ㄖˋ ㄅㄣˇ ㄖㄣˊ ㄇㄚ˙？", en: "I am Japanese. Are you also Japanese?" },
+            { sp: "大文", tc: "不是，我是美國人。很高興認識你！", py: "Bú shì, wǒ shì Měiguó rén. Hěn gāoxìng rènshi nǐ!", zy: "ㄅㄨˊ ㄕˋ，ㄨㄛˇ ㄕˋ ㄇㄟˇ ㄍㄨㄛˊ ㄖㄣˊ。ㄏㄣˇ ㄍㄠ ㄒㄧㄥˋ ㄖㄣˋ ㄕ˙ ㄋㄧˇ！", en: "No, I am American. Very glad to meet you!" }
+          ]
+        },
+        grammar: [
+          { pattern: "Subject + 姓 / 叫 / 是 + Name/Noun", exp: "Use 姓 for surnames, 叫 for full names, and 是 to equate nouns (nationality/role). Negate 是 with 不是.", exTC: "我姓林，叫林友美，我是日本人。", exEN: "My surname is Lin, my name is Lin Youmei, and I am Japanese." },
+          { pattern: "Subject + 很 + Stative Verb (Vs)", exp: "Stative verbs like 高興 act as predicates without 是. 很 is used for natural rhythm.", exTC: "認識你，我很高興！", exEN: "I am very happy to meet you!" },
+          { pattern: "Statement + 嗎 (ma)?", exp: "Add 嗎 at the end of a declarative statement to form a Yes/No question.", exTC: "你是新同學嗎？", exEN: "Are you a new classmate?" }
+        ],
+        sentences: [
+          { tiles: ["請問", "你", "是", "哪國人", "？"], ans: "請問你是哪國人？", en: "Excuse me, what nationality are you?", hint: "Start with polite 請問." },
+          { tiles: ["認識", "你", "，", "我", "很", "高興", "！"], ans: "認識你，我很高興！", en: "I am very happy to meet you!", hint: "Put 很 before 高興." }
+        ]
+      },
+      {
+        id: 2,
+        badge: "第 2 課",
+        titleTC: "你幾點去學校？",
+        titleEN: "What Time Do You Go to School?",
+        topic: "Daily Schedule, Time & Questions",
+        vocab: [
+          { id: "2-1", tc: "幾點", py: "jǐ diǎn", zy: "ㄐㄧˇ ㄉㄧㄢˇ", pos: "Qw", en: "what time", exTC: "你每天幾點去學校？", exPY: "Nǐ měitiān jǐ diǎn qù xuéxiào?", exEN: "What time do you go to school every day?" },
+          { id: "2-2", tc: "學校", py: "xuéxiào", zy: "ㄒㄩㄝˊ ㄒㄧㄠˋ", pos: "N", en: "school", exTC: "我們的學校很漂亮。", exPY: "Wǒmen de xuéxiào hěn piàoliang.", exEN: "Our school is very pretty." },
+          { id: "2-3", tc: "早上", py: "zǎoshang", zy: "ㄗㄠˇ ㄕㄤ˙", pos: "N", en: "morning", exTC: "我早上八點半去學校。", exPY: "Wǒ zǎoshang bā diǎn bàn qù xuéxiào.", exEN: "I go to school at 8:30 AM." },
+          { id: "2-4", tc: "上課", py: "shàngkè", zy: "ㄕㄤˋ ㄎㄜˋ", pos: "V-O", en: "to attend class; class starts", exTC: "我們九點十分上課。", exPY: "Wǒmen jiǔ diǎn shí fēn shàngkè.", exEN: "Our class starts at 9:10." },
+          { id: "2-5", tc: "下課", py: "xiàkè", zy: "ㄒㄧㄚˋ ㄎㄜˋ", pos: "V-O", en: "to finish class", exTC: "中午十二點下課。", exPY: "Zhōngwǔ shí'èr diǎn xiàkè.", exEN: "Class ends at 12:00 noon." },
+          { id: "2-6", tc: "下午", py: "xiàwǔ", zy: "ㄒㄧㄚˋ ㄨˇ", pos: "N", en: "afternoon", exTC: "我下午有中文課。", exPY: "Wǒ xiàwǔ yǒu Zhōngwén kè.", exEN: "I have Chinese class in the afternoon." },
+          { id: "2-7", tc: "沒有", py: "méiyǒu", zy: "ㄇㄟˊ ㄧㄡˇ", pos: "V", en: "do not have", exTC: "我今天下午沒有課。", exPY: "Wǒ jīntiān xiàwǔ méiyǒu kè.", exEN: "I don't have class this afternoon." },
+          { id: "2-8", tc: "圖書館", py: "túshūguǎn", zy: "ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ", pos: "N", en: "library", exTC: "我們一起去圖書館看書吧！", exPY: "Wǒmen yìqǐ qù túshūguǎn kànshū ba!", exEN: "Let's go to the library to read together!" },
+          { id: "2-9", tc: "看書", py: "kànshū", zy: "ㄎㄢˋ ㄕㄨ", pos: "V-O", en: "to read books; to study", exTC: "他喜歡在圖書館看書。", exPY: "Tā xǐhuan zài túshūguǎn kànshū.", exEN: "He likes reading in the library." }
+        ],
+        reading: {
+          titleTC: "友美的一天",
+          titlePY: "Yǒuměi de Yì Tiān",
+          titleEN: "Youmei's Day",
+          lines: [
+            { sp: "旁白", tc: "友美每天早上八點去學校，九點十分上課。", py: "Yǒuměi měitiān zǎoshang bā diǎn qù xuéxiào, jiǔ diǎn shí fēn shàngkè.", zy: "ㄧㄡˇ ㄇㄟˇ ㄇㄟˇ ㄊㄧㄢ ㄗㄠˇ ㄕㄤ˙ ㄅㄚ ㄉㄧㄢˇ ㄑㄩˋ ㄒㄩㄝˊ ㄒㄧㄠˋ，ㄐㄧㄡˇ ㄉㄧㄢˇ ㄕˊ ㄈㄣ ㄕㄤˋ ㄎㄜˋ。", en: "Youmei goes to school at 8:00 every morning and class begins at 9:10." },
+            { sp: "旁白", tc: "中午十二點下課。她下午沒有課，想去圖書館看書。", py: "Zhōngwǔ shí'èr diǎn xiàkè. Tā xiàwǔ méiyǒu kè, xiǎng qù túshūguǎn kànshū.", zy: "ㄓㄨㄥ ㄨˇ ㄕˊ ㄦˋ ㄉㄧㄢˇ ㄒㄧㄚˋ ㄎㄜˋ。ㄊㄚ ㄒㄧㄚˋ ㄨˇ ㄇㄟˊ ㄧㄡˇ ㄎㄜˋ，ㄒㄧㄤˇ ㄑㄩˋ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ ㄎㄢˋ ㄕㄨ。", en: "Class finishes at 12:00 noon. She has no classes in the afternoon and wants to go to the library to read." },
+            { sp: "大文", tc: "友美，你晚上有空嗎？我們一起吃晚飯，好不好？", py: "Yǒuměi, nǐ wǎnshang yǒukòng ma? Wǒmen yìqǐ chī wǎnfàn, hǎo bù hǎo?", zy: "ㄧㄡˇ ㄇㄟˇ，ㄋㄧˇ ㄨㄢˇ ㄕㄤ˙ ㄧㄡˇ ㄎㄨㄥˋ ㄇㄚ˙？ㄨㄛˇ ㄇㄣ˙ ㄧˋ ㄑㄧˇ ㄔ ㄨㄢˇ ㄈㄢˋ，ㄏㄠˇ ㄅㄨˋ ㄏㄠˇ？", en: "Youmei, are you free tonight? Let's eat dinner together, okay?" }
+          ]
+        },
+        grammar: [
+          { pattern: "Subject + Time + Verb", exp: "Time expressions ALWAYS precede the main verb. Bigger time units come before smaller ones.", exTC: "我明天早上八點半去學校。", exEN: "I go to school at 8:30 tomorrow morning." },
+          { pattern: "有 vs. 沒有 (Possession)", exp: "Always negate 有 with 沒 (沒有), never 不. Question form: 有沒有.", exTC: "你下午有沒有課？我沒有課。", exEN: "Do you have class this afternoon? I don't have class." }
+        ],
+        sentences: [
+          { tiles: ["我", "早上", "八點半", "去", "學校", "。"], ans: "我早上八點半去學校。", en: "I go to school at 8:30 in the morning.", hint: "Subject + Time + Action." },
+          { tiles: ["你", "今天", "下午", "有沒有", "課", "？"], ans: "你今天下午有沒有課？", en: "Do you have class this afternoon?", hint: "今天 comes before 下午." }
+        ]
+      },
+      {
+        id: 3,
+        badge: "第 3 課",
+        titleTC: "買生日禮物",
+        titleEN: "Buying Birthday Gifts",
+        topic: "Shopping, Measure Words & Birthdays",
+        vocab: [
+          { id: "3-1", tc: "買", py: "mǎi", zy: "ㄇㄞˇ", pos: "V", en: "to buy", exTC: "我想買一本中文書。", exPY: "Wǒ xiǎng mǎi yì běn Zhōngwén shū.", exEN: "I want to buy a Chinese book." },
+          { id: "3-2", tc: "生日", py: "shēngrì", zy: "ㄕㄥ ㄖˋ", pos: "N", en: "birthday", exTC: "明天是友美的生日。", exPY: "Míngtiān shì Yǒuměi de shēngrì.", exEN: "Tomorrow is Youmei's birthday." },
+          { id: "3-3", tc: "禮物", py: "lǐwù", zy: "ㄌㄧˇ ㄨˋ", pos: "N", en: "gift; present", exTC: "我們去買生日禮物吧！", exPY: "Wǒmen qù mǎi shēngrì lǐwù ba!", exEN: "Let's go buy birthday gifts!" },
+          { id: "3-4", tc: "送", py: "sòng", zy: "ㄙㄨㄥˋ", pos: "V", en: "to give (as a gift)", exTC: "你想送她什麼禮物？", exPY: "Nǐ xiǎng sòng tā shénme lǐwù?", exEN: "What gift do you want to give her?" },
+          { id: "3-5", tc: "本", py: "běn", zy: "ㄅㄣˇ", pos: "M", en: "measure word for books", exTC: "這兩本書都很有意思。", exPY: "Zhè liǎng běn shū dōu hěn yǒuyìsi.", exEN: "Both of these books are very interesting." },
+          { id: "3-6", tc: "枝", py: "zhī", zy: "ㄓ", pos: "M", en: "measure word for pens", exTC: "他買了一枝漂亮的筆。", exPY: "Tā mǎi le yì zhī piàoliang de bǐ.", exEN: "He bought a pretty pen." },
+          { id: "3-7", tc: "都", py: "dōu", zy: "ㄉㄡ", pos: "Adv", en: "all; both", exTC: "我們都很喜歡看書。", exPY: "Wǒmen dōu hěn xǐhuan kànshū.", exEN: "We all like reading books." },
+          { id: "3-8", tc: "漂亮", py: "piàoliang", zy: "ㄆㄧㄠˋ ㄌㄧㄤ˙", pos: "Vs", en: "pretty; beautiful", exTC: "這個禮物真漂亮！", exPY: "Zhège lǐwù zhēn piàoliang!", exEN: "This gift is really pretty!" }
+        ],
+        reading: {
+          titleTC: "買生日禮物",
+          titlePY: "Mǎi Shēngrì Lǐwù",
+          titleEN: "Buying Birthday Gifts",
+          lines: [
+            { sp: "大文", tc: "明天是友美的生日，你想送她什麼禮物？", py: "Míngtiān shì Yǒuměi de shēngrì, nǐ xiǎng sòng tā shénme lǐwù?", zy: "ㄇㄧㄥˊ ㄊㄧㄢ ㄕˋ ㄧㄡˇ ㄇㄟˇ ㄉㄜ˙ ㄕㄥ ㄖˋ，ㄋㄧˇ ㄒㄧㄤˇ ㄙㄨㄥˋ ㄊㄚ ㄕㄣˊ ㄇㄜ˙ ㄌㄧˇ ㄨˋ？", en: "Tomorrow is Youmei's birthday. What gift do you want to give her?" },
+            { sp: "志明", tc: "友美很喜歡看書，我想送她兩本中文書。", py: "Yǒuměi hěn xǐhuan kànshū, wǒ xiǎng sòng tā liǎng běn Zhōngwén shū.", zy: "ㄧㄡˇ ㄇㄟˇ ㄏㄣˇ ㄒㄧˇ ㄏㄨㄢ˙ ㄎㄢˋ ㄕㄨ，ㄨㄛˇ ㄒㄧㄤˇ ㄙㄨㄥˋ ㄊㄚ ㄌㄧㄤˇ ㄅㄣˇ ㄓㄨㄥ ㄨㄣˊ ㄕㄨ。", en: "Youmei loves reading; I want to give her two Chinese books." },
+            { sp: "大文", tc: "我買了一枝很漂亮的筆，我們明天一起去她家吧！", py: "Wǒ mǎi le yì zhī hěn piàoliang de bǐ, wǒmen míngtiān yìqǐ qù tā jiā ba!", zy: "ㄨㄛˇ ㄇㄞˇ ㄌㄜ˙ ㄧˋ ㄓ ㄏㄣˇ ㄆㄧㄠˋ ㄌㄧㄤ˙ ㄉㄜ˙ ㄅㄧˇ，ㄨㄛˇ ㄇㄣ˙ ㄇㄧㄥˊ ㄊㄧㄢ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄊㄚ ㄐㄧㄚ ㄅㄚ˙！", en: "I bought a very pretty pen. Let's go to her house together tomorrow!" }
+          ]
+        },
+        grammar: [
+          { pattern: "Number + Measure Word + Noun", exp: "Use 兩 (not 二) before measure words: 兩本書 (two books), 一枝筆 (one pen).", exTC: "我想買兩本中文書。", exEN: "I want to buy two Chinese books." },
+          { pattern: "送 + Recipient + Gift", exp: "Double-object verb: put the recipient immediately after 送.", exTC: "我送朋友一個生日禮物。", exEN: "I give my friend a birthday gift." }
+        ],
+        sentences: [
+          { tiles: ["我", "想", "送", "友美", "兩本", "中文書", "。"], ans: "我想送友美兩本中文書。", en: "I want to give Youmei two Chinese books.", hint: "送 + Person + Gift." },
+          { tiles: ["這", "枝", "筆", "真", "漂亮", "！"], ans: "這枝筆真漂亮！", en: "This pen is really pretty!", hint: "這 + 枝 + 筆." }
+        ]
+      },
+      {
+        id: 4,
+        badge: "第 4 課",
+        titleTC: "你要咖啡還是茶？",
+        titleEN: "Would You Like Coffee or Tea?",
+        topic: "Drinks, Choices & Prices",
+        vocab: [
+          { id: "4-1", tc: "要", py: "yào", zy: "ㄧㄠˋ", pos: "V", en: "to want", exTC: "你要喝什麼飲料？", exPY: "Nǐ yào hē shénme yǐnliào?", exEN: "What drink do you want?" },
+          { id: "4-2", tc: "咖啡", py: "kāfēi", zy: "ㄎㄚ ㄈㄟ", pos: "N", en: "coffee", exTC: "我要一杯熱咖啡。", exPY: "Wǒ yào yì bēi rè kāfēi.", exEN: "I want a cup of hot coffee." },
+          { id: "4-3", tc: "還是", py: "háishi", zy: "ㄏㄞˊ ㄕˋ", pos: "Conj", en: "or (in questions)", exTC: "你要喝咖啡還是茶？", exPY: "Nǐ yào hē kāfēi háishi chá?", exEN: "Do you want coffee or tea?" },
+          { id: "4-4", tc: "茶", py: "chá", zy: "ㄔㄚˊ", pos: "N", en: "tea", exTC: "台灣的烏龍茶很有名。", exPY: "Táiwān de wūlóngchá hěn yǒumíng.", exEN: "Taiwan's oolong tea is famous." },
+          { id: "4-5", tc: "杯", py: "bēi", zy: "ㄅㄟ", pos: "M", en: "cup; glass", exTC: "請給我兩杯冰奶茶。", exPY: "Qǐng gěi wǒ liǎng bēi bīng nǎichá.", exEN: "Please give me two glasses of iced milk tea." },
+          { id: "4-6", tc: "珍珠奶茶", py: "zhēnzhū nǎichá", zy: "ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ", pos: "N", en: "bubble milk tea", exTC: "珍珠奶茶太好喝了！", exPY: "Zhēnzhū nǎichá tài hǎohē le!", exEN: "Bubble milk tea is so delicious!" },
+          { id: "4-7", tc: "多少錢", py: "duōshao qián", zy: "ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ", pos: "Qw", en: "how much money", exTC: "請問一杯多少錢？", exPY: "Qǐngwèn yì bēi duōshao qián?", exEN: "Excuse me, how much is one cup?" },
+          { id: "4-8", tc: "一共", py: "yígòng", zy: "ㄧˊ ㄍㄨㄥˋ", pos: "Adv", en: "altogether; in total", exTC: "一共一百一十塊。", exPY: "Yígòng yìbǎi yīshí kuài.", exEN: "110 dollars in total." }
+        ],
+        reading: {
+          titleTC: "買飲料",
+          titlePY: "Mǎi Yǐnliào",
+          titleEN: "Buying Drinks",
+          lines: [
+            { sp: "店員", tc: "歡迎光臨！請問要喝什麼？", py: "Huānyíng guānglín! Qǐngwèn yào hē shénme?", zy: "ㄏㄨㄢ ㄧㄥˊ ㄍㄨㄤ ㄌㄧㄣˊ！ㄑㄧㄥˇ ㄨㄣˋ ㄧㄠˋ ㄏㄜ ㄕㄣˊ ㄇㄜ˙？", en: "Welcome! What would you like to drink?" },
+            { sp: "友美", tc: "我要一杯熱茶。大文，你要咖啡還是茶？", py: "Wǒ yào yì bēi rè chá. Dàwén, nǐ yào kāfēi háishi chá?", zy: "ㄨㄛˇ ㄧㄠˋ ㄧˋ ㄅㄟ ㄖㄜˋ ㄔㄚˊ。ㄉㄚˋ ㄨㄣˊ，ㄋㄧˇ ㄧㄠˋ ㄎㄚ ㄈㄟ ㄏㄞˊ ㄕˋ ㄔㄚˊ？", en: "I want a cup of hot tea. Dawen, do you want coffee or tea?" },
+            { sp: "大文", tc: "我要一杯冰珍珠奶茶！請問一共多少錢？", py: "Wǒ yào yì bēi bīng zhēnzhū nǎichá! Qǐngwèn yígòng duōshao qián?", zy: "ㄨㄛˇ ㄧㄠˋ ㄧˋ ㄅㄟ ㄅㄧㄥ ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ！ㄑㄧㄥˇ ㄨㄣˋ ㄧˊ ㄍㄨㄥˋ ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ？", en: "I want an iced bubble milk tea! How much is it altogether?" },
+            { sp: "店員", tc: "一共一百一十塊。", py: "Yígòng yìbǎi yīshí kuài.", zy: "ㄧˊ ㄍㄨㄥˋ ㄧˋ ㄅㄞˇ ㄧ ㄕˊ ㄎㄨㄞˋ。", en: "110 dollars in total." }
+          ]
+        },
+        grammar: [
+          { pattern: "Choice A + 還是 + Choice B?", exp: "Used in alternative questions. Do not add 嗎 at the end.", exTC: "你要冰的還是熱的？", exEN: "Do you want iced or hot?" },
+          { pattern: "太 + Vs + 了!", exp: "Expresses strong praise or excessiveness ('so... / too...').", exTC: "珍珠奶茶太好喝了！", exEN: "Bubble milk tea is so delicious!" }
+        ],
+        sentences: [
+          { tiles: ["你", "要", "喝", "咖啡", "還是", "茶", "？"], ans: "你要喝咖啡還是茶？", en: "Do you want to drink coffee or tea?", hint: "Place 還是 between the two drinks." },
+          { tiles: ["請問", "一杯", "珍珠奶茶", "多少錢", "？"], ans: "請問一杯珍珠奶茶多少錢？", en: "Excuse me, how much is a cup of bubble milk tea?", hint: "Item goes before 多少錢." }
+        ]
+      },
+      {
+        id: 5,
+        badge: "第 5 課",
+        titleTC: "我的錢包在哪裡？",
+        titleEN: "Where Is My Wallet?",
+        topic: "Locations, Positions & Existential 有",
+        vocab: [
+          { id: "5-1", tc: "錢包", py: "qiánbāo", zy: "ㄑㄧㄢˊ ㄅㄠ", pos: "N", en: "wallet", exTC: "我的錢包在哪裡？", exPY: "Wǒ de qiánbāo zài nǎlǐ?", exEN: "Where is my wallet?" },
+          { id: "5-2", tc: "在", py: "zài", zy: "ㄗㄞˋ", pos: "V/Prep", en: "to be at/in/on", exTC: "手機在桌子上面。", exPY: "Shǒujī zài zhuōzi shàngmiàn.", exEN: "The phone is on top of the table." },
+          { id: "5-3", tc: "哪裡", py: "nǎlǐ", zy: "ㄋㄚˇ ㄌㄧˇ", pos: "Qw", en: "where", exTC: "請問捷運站在哪裡？", exPY: "Qǐngwèn jiéyùnzhàn zài nǎlǐ?", exEN: "Excuse me, where is the MRT station?" },
+          { id: "5-4", tc: "桌子", py: "zhuōzi", zy: "ㄓㄨㄛ ㄗ˙", pos: "N", en: "table; desk", exTC: "桌子上面有很多書。", exPY: "Zhuōzi shàngmiàn yǒu hěn duō shū.", exEN: "There are many books on the table." },
+          { id: "5-5", tc: "上面", py: "shàngmiàn", zy: "ㄕㄤˋ ㄇㄧㄢˋ", pos: "N", en: "on top; above", exTC: "電腦在桌子上面。", exPY: "Diànnǎo zài zhuōzi shàngmiàn.", exEN: "The computer is on the desk." },
+          { id: "5-6", tc: "下面", py: "xiàmiàn", zy: "ㄒㄧㄚˋ ㄇㄧㄢˋ", pos: "N", en: "underneath; below", exTC: "錢包在椅子下面。", exPY: "Qiánbāo zài yǐzi xiàmiàn.", exEN: "The wallet is under the chair." },
+          { id: "5-7", tc: "裡面", py: "lǐmiàn", zy: "ㄌㄧˇ ㄇㄧㄢˋ", pos: "N", en: "inside", exTC: "書包裡面有筆。", exPY: "Shūbāo lǐmiàn yǒu bǐ.", exEN: "Inside the backpack there are pens." },
+          { id: "5-8", tc: "旁邊", py: "pángbiān", zy: "ㄆㄤˊ ㄅㄧㄢ", pos: "N", en: "next to; beside", exTC: "學校旁邊有咖啡店。", exPY: "Xuéxiào pángbiān yǒu kāfēidiàn.", exEN: "Next to the school there is a coffee shop." }
+        ],
+        reading: {
+          titleTC: "我的房間",
+          titlePY: "Wǒ de Fángjiān",
+          titleEN: "My Room",
+          lines: [
+            { sp: "旁白", tc: "我的房間裡面有一張床、一張桌子和一把椅子。", py: "Wǒ de fángjiān lǐmiàn yǒu yì zhāng chuáng, yì zhāng zhuōzi hé yì bǎ yǐzi.", zy: "ㄨㄛˇ ㄉㄜ˙ ㄈㄤˊ ㄐㄧㄢ ㄌㄧˇ ㄇㄧㄢˋ ㄧㄡˇ ㄧˋ ㄓㄤ ㄔㄨㄤˊ，ㄧˋ ㄓㄤ ㄓㄨㄛ ㄗ˙ ㄏㄜˊ ㄧˋ ㄅㄚˇ ㄧˇ ㄗ˙。", en: "Inside my room there is a bed, a desk, and a chair." },
+            { sp: "大文", tc: "哎呀！我的錢包在哪裡？書包裡面沒有。", py: "Āiyā! Wǒ de qiánbāo zài nǎlǐ? Shūbāo lǐmiàn méiyǒu.", zy: "ㄞ ㄧㄚ！ㄨㄛˇ ㄉㄜ˙ ㄑㄧㄢˊ ㄅㄠ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ？ㄕㄨ ㄅㄠ ㄌㄧˇ ㄇㄧㄢˋ ㄇㄟˊ ㄧㄡˇ。", en: "Oh no! Where is my wallet? It's not inside my backpack." },
+            { sp: "室友", tc: "你看，你的錢包在桌子下面呢！", py: "Nǐ kàn, nǐ de qiánbāo zài zhuōzi xiàmiàn ne!", zy: "ㄋㄧˇ ㄎㄢˋ，ㄋㄧˇ ㄉㄜ˙ ㄑㄧㄢˊ ㄅㄠ ㄗㄞˋ ㄓㄨㄛ ㄗ˙ ㄒㄧㄚˋ ㄇㄧㄢˋ ㄋㄜ˙！", en: "Look, your wallet is under the desk!" }
+          ]
+        },
+        grammar: [
+          { pattern: "Subject + 在 + Location", exp: "Use 在 directly as the verb to state where something is located.", exTC: "你的錢包在桌子下面。", exEN: "Your wallet is under the table." },
+          { pattern: "Location + 有 + Indefinite Noun", exp: "Expresses existence ('There is/are... at a place').", exTC: "椅子旁邊有一個書包。", exEN: "There is a backpack next to the chair." }
+        ],
+        sentences: [
+          { tiles: ["請問", "你的", "錢包", "在", "哪裡", "？"], ans: "請問你的錢包在哪裡？", en: "Excuse me, where is your wallet?", hint: "Subject + 在 + 哪裡." },
+          { tiles: ["桌子", "上面", "有", "兩本", "中文書", "。"], ans: "桌子上面有兩本中文書。", en: "There are two Chinese books on the table.", hint: "Place + 有 + Object." }
+        ]
+      },
+      {
+        id: 6,
+        badge: "第 6 課",
+        titleTC: "週末去打網球吧！",
+        titleEN: "Let's Play Tennis This Weekend!",
+        topic: "Hobbies, Sports & Degree Complements",
+        vocab: [
+          { id: "6-1", tc: "週末", py: "zhōumò", zy: "ㄓㄡ ㄇㄛˋ", pos: "N", en: "weekend", exTC: "你週末喜歡做什麼？", exPY: "Nǐ zhōumò xǐhuan zuò shénme?", exEN: "What do you like to do on weekends?" },
+          { id: "6-2", tc: "打網球", py: "dǎ wǎngqiú", zy: "ㄉㄚˇ ㄨㄤˇ ㄑㄧㄡˊ", pos: "V-O", en: "to play tennis", exTC: "大文打網球打得很好。", exPY: "Dàwén dǎ wǎngqiú dǎ de hěn hǎo.", exEN: "Dawen plays tennis very well." },
+          { id: "6-3", tc: "游泳", py: "yóuyǒng", zy: "ㄧㄡˊ ㄩㄥˇ", pos: "V-O", en: "to swim", exTC: "我會打網球，也會游泳。", exPY: "Wǒ huì dǎ wǎngqiú, yě huì yóuyǒng.", exEN: "I can play tennis and also swim." },
+          { id: "6-4", tc: "會", py: "huì", zy: "ㄏㄨㄟˋ", pos: "Vaux", en: "can; know how to", exTC: "你會不會說中文？", exPY: "Nǐ huì bú huì shuō Zhōngwén?", exEN: "Can you speak Chinese?" },
+          { id: "6-5", tc: "得", py: "de", zy: "ㄉㄜ˙", pos: "Ptc", en: "complement particle", exTC: "他說中文說得很流利。", exPY: "Tā shuō Zhōngwén shuō de hěn liúlì.", exEN: "He speaks Chinese very fluently." },
+          { id: "6-6", tc: "有一點", py: "yǒuyìdiǎn", zy: "ㄧㄡˇ ㄧˋ ㄉㄧㄢˇ", pos: "Adv", en: "a little bit", exTC: "今天的功課有一點難。", exPY: "Jīntiān de gōngkè yǒuyìdiǎn nán.", exEN: "Today's homework is a bit difficult." },
+          { id: "6-7", tc: "運動", py: "yùndòng", zy: "ㄩㄣˋ ㄉㄨㄥˋ", pos: "N/V", en: "sports; exercise", exTC: "每天運動對身體很好。", exPY: "Měitiān yùndòng duì shēntǐ hěn hǎo.", exEN: "Exercising every day is good for your health." },
+          { id: "6-8", tc: "興趣", py: "xìngqù", zy: "ㄒㄧㄥˋ ㄑㄩˋ", pos: "N", en: "interest; hobby", exTC: "我的興趣是聽音樂。", exPY: "Wǒ de xìngqù shì tīng yīnyuè.", exEN: "My hobby is listening to music." }
+        ],
+        reading: {
+          titleTC: "週末去運動",
+          titlePY: "Zhōumò Qù Yùndòng",
+          titleEN: "Exercising on the Weekend",
+          lines: [
+            { sp: "友美", tc: "大文，你的興趣是什麼？", py: "Dàwén, nǐ de xìngqù shì shénme?", zy: "ㄉㄚˋ ㄨㄣˊ，ㄋㄧˇ ㄉㄜ˙ ㄒㄧㄥˋ ㄑㄩˋ ㄕˋ ㄕㄣˊ ㄇㄜ˙？", en: "Dawen, what are your hobbies?" },
+            { sp: "大文", tc: "我最喜歡運動。我會打網球，也會游泳。", py: "Wǒ zuì xǐhuan yùndòng. Wǒ huì dǎ wǎngqiú, yě huì yóuyǒng.", zy: "ㄨㄛˇ ㄗㄨㄟˋ ㄒㄧˇ ㄏㄨㄢ˙ ㄩㄣˋ ㄉㄨㄥˋ。ㄨㄛˇ ㄏㄨㄟˋ ㄉㄚˇ ㄨㄤˇ ㄑㄧㄡˊ，ㄧㄝˇ ㄏㄨㄟˋ ㄧㄡˊ ㄩㄥˇ。", en: "I like sports the most. I can play tennis and swim." },
+            { sp: "友美", tc: "這個週末天氣很好，我們一起去打網球吧！", py: "Zhège zhōumò tiānqì hěn hǎo, wǒmen yìqǐ qù dǎ wǎngqiú ba!", zy: "ㄓㄜˋ ㄍㄜ˙ ㄓㄡ ㄇㄛˋ ㄊㄧㄢ ㄑㄧˋ ㄏㄣˇ ㄏㄠˇ，ㄨㄛˇ ㄇㄣ˙ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄉㄚˇ ㄨㄤˇ ㄑㄧㄡˊ ㄅㄚ˙！", en: "The weather this weekend is great; let's go play tennis together!" }
+          ]
+        },
+        grammar: [
+          { pattern: "V + O + V + 得 + Adv + Vs", exp: "Repeat the verb before 得 to describe how well an action is done.", exTC: "他打網球打得非常好。", exEN: "He plays tennis extraordinarily well." },
+          { pattern: "會 + Learned Skill", exp: "Expresses an ability acquired through practice or study.", exTC: "我會說中文，也會游泳。", exEN: "I can speak Chinese and swim." }
+        ],
+        sentences: [
+          { tiles: ["他", "打網球", "打", "得", "非常", "好", "。"], ans: "他打網球打得非常好。", en: "He plays tennis extraordinarily well.", hint: "Repeat 打 before 得." },
+          { tiles: ["你", "會", "不會", "游泳", "？"], ans: "你會不會游泳？", en: "Do you know how to swim?", hint: "Use 會不會." }
+        ]
+      },
+      {
+        id: 7,
+        badge: "第 7 課",
+        titleTC: "怎麼到飯店去？",
+        titleEN: "How Do We Get to the Hotel?",
+        topic: "Transportation, MRT & Getting Around",
+        vocab: [
+          { id: "7-1", tc: "怎麼", py: "zěnme", zy: "ㄗㄣˇ ㄇㄜ˙", pos: "Qw", en: "how", exTC: "請問從這裡怎麼去飯店？", exPY: "Qǐngwèn cóng zhèlǐ zěnme qù fàndiàn?", exEN: "Excuse me, how do we get to the hotel from here?" },
+          { id: "7-2", tc: "飯店", py: "fàndiàn", zy: "ㄈㄢˋ ㄉㄧㄢˋ", pos: "N", en: "hotel", exTC: "這家飯店離捷運站很近。", exPY: "Zhè jiā fàndiàn lí jiéyùnzhàn hěn jìn.", exEN: "This hotel is close to the MRT station." },
+          { id: "7-3", tc: "從", py: "cóng", zy: "ㄘㄨㄥˊ", pos: "Prep", en: "from", exTC: "從我家到學校要二十分鐘。", exPY: "Cóng wǒ jiā dào xuéxiào yào èrshí fēnzhōng.", exEN: "From my home to school takes 20 minutes." },
+          { id: "7-4", tc: "坐", py: "zuò", zy: "ㄗㄨㄛˋ", pos: "V", en: "to take (transit)", exTC: "我們坐捷運去夜市吧！", exPY: "Wǒmen zuò jiéyùn qù yèshì ba!", exEN: "Let's take the MRT to the night market!" },
+          { id: "7-5", tc: "捷運", py: "jiéyùn", zy: "ㄐㄧㄝˊ ㄩㄣˋ", pos: "N", en: "MRT / subway", exTC: "台北捷運又快又方便。", exPY: "Táiběi jiéyùn yòu kuài yòu fāngbiàn.", exEN: "Taipei MRT is both fast and convenient." },
+          { id: "7-6", tc: "方便", py: "fāngbiàn", zy: "ㄈㄤ ㄅㄧㄢˋ", pos: "Vs", en: "convenient", exTC: "坐捷運去學校很方便。", exPY: "Zuò jiéyùn qù xuéxiào hěn fāngbiàn.", exEN: "Taking the MRT to school is convenient." },
+          { id: "7-7", tc: "又...又...", py: "yòu...yòu...", zy: "ㄧㄡˋ...ㄧㄡˋ...", pos: "Conj", en: "both... and...", exTC: "這裡的菜又便宜又好吃。", exPY: "Zhèlǐ de cài yòu piányi yòu hǎochī.", exEN: "The food here is both cheap and delicious." },
+          { id: "7-8", tc: "離", py: "lí", zy: "ㄌㄧˊ", pos: "Prep", en: "away from (distance)", exTC: "我家離學校不遠。", exPY: "Wǒ jiā lí xuéxiào bù yuǎn.", exEN: "My home is not far from school." }
+        ],
+        reading: {
+          titleTC: "坐捷運很方便",
+          titlePY: "Zuò Jiéyùn Hěn Fāngbiàn",
+          titleEN: "Taking the MRT Is Convenient",
+          lines: [
+            { sp: "友美", tc: "大文，從你家怎麼到學校去？", py: "Dàwén, cóng nǐ jiā zěnme dào xuéxiào qù?", zy: "ㄉㄚˋ ㄨㄣˊ，ㄘㄨㄥˊ ㄋㄧˇ ㄐㄧㄚ ㄗㄣˇ ㄇㄜ˙ ㄉㄠˋ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄑㄩˋ？", en: "Dawen, how do you get to school from your home?" },
+            { sp: "大文", tc: "我家離捷運站很近，所以我每天坐捷運去學校。", py: "Wǒ jiā lí jiéyùnzhàn hěn jìn, suǒyǐ wǒ měitiān zuò jiéyùn qù xuéxiào.", zy: "ㄨㄛˇ ㄐㄧㄚ ㄌㄧˊ ㄐㄧㄝˊ ㄩㄣˋ ㄓㄢˋ ㄏㄣˇ ㄐㄧㄣˋ，ㄙㄨㄛˇ ㄧˇ ㄨㄛˇ ㄇㄟˇ ㄊㄧㄢ ㄗㄨㄛˋ ㄐㄧㄝˊ ㄩㄣˋ ㄑㄩˋ ㄒㄩㄝˊ ㄒㄧㄠˋ。", en: "My home is close to the MRT station, so I take the MRT to school every day." },
+            { sp: "大文", tc: "台北捷運又快又乾淨，真的很方便！", py: "Táiběi jiéyùn yòu kuài yòu gānjìng, zhēn de hěn fāngbiàn!", zy: "ㄊㄞˊ ㄅㄟˇ ㄐㄧㄝˊ ㄩㄣˋ ㄧㄡˋ ㄎㄨㄞˋ ㄧㄡˋ ㄍㄢ ㄐㄧㄥˋ，ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄈㄤ ㄅㄧㄢˋ！", en: "Taipei MRT is both fast and clean, really convenient!" }
+          ]
+        },
+        grammar: [
+          { pattern: "從 + A + 到 + B", exp: "Expresses route, distance, or time span from A to B.", exTC: "從飯店到學校要十五分鐘。", exEN: "From the hotel to school takes 15 minutes." },
+          { pattern: "又 + Vs1 + 又 + Vs2", exp: "Combines two parallel qualities of the same subject.", exTC: "台北捷運又快又方便。", exEN: "Taipei MRT is both fast and convenient." }
+        ],
+        sentences: [
+          { tiles: ["台北", "捷運", "又", "快", "又", "方便", "。"], ans: "台北捷運又快又方便。", en: "Taipei MRT is both fast and convenient.", hint: "Connect 快 and 方便 with 又...又..." },
+          { tiles: ["從", "這裡", "怎麼", "到", "飯店", "去", "？"], ans: "從這裡怎麼到飯店去？", en: "How do we get to the hotel from here?", hint: "從 + Place + 怎麼 + 到..." }
+        ]
+      },
+      {
+        id: 8,
+        badge: "第 8 課",
+        titleTC: "我想買新手機",
+        titleEN: "I Want to Buy a New Cell Phone",
+        topic: "Shopping, Electronics, Colors & Comparisons",
+        vocab: [
+          { id: "8-1", tc: "手機", py: "shǒujī", zy: "ㄕㄡˇ ㄐㄧ", pos: "N", en: "cell phone; smartphone", exTC: "這支新手機的功能很多。", exPY: "Zhè zhī xīn shǒujī de gōngnéng hěn duō.", exEN: "This new smartphone has many functions." },
+          { id: "8-2", tc: "舊", py: "jiù", zy: "ㄐㄧㄡˋ", pos: "Vs", en: "old (things, not age)", exTC: "我的舊手機壞了。", exPY: "Wǒ de jiù shǒujī huài le.", exEN: "My old phone is broken." },
+          { id: "8-3", tc: "顏色", py: "yánsè", zy: "ㄧㄢˊ ㄙㄜˋ", pos: "N", en: "color", exTC: "你喜歡什麼顏色？", exPY: "Nǐ xǐhuan shénme yánsè?", exEN: "What color do you like?" },
+          { id: "8-4", tc: "白色", py: "báisè", zy: "ㄅㄞˊ ㄙㄜˋ", pos: "N", en: "white", exTC: "我覺得白色的手機很好看。", exPY: "Wǒ juéde báisè de shǒujī hěn hǎokàn.", exEN: "I think the white phone looks very nice." },
+          { id: "8-5", tc: "貴", py: "guì", zy: "ㄍㄨㄟˋ", pos: "Vs", en: "expensive", exTC: "這支手機太貴了。", exPY: "Zhè zhī shǒujī tài guì le.", exEN: "This phone is too expensive." },
+          { id: "8-6", tc: "便宜", py: "piányi", zy: "ㄆㄧㄢˊ ㄧ˙", pos: "Vs", en: "cheap; inexpensive", exTC: "那支黑色的比較便宜。", exPY: "Nà zhī hēisè de bǐjiào piányi.", exEN: "That black one is relatively cheaper." },
+          { id: "8-7", tc: "比較", py: "bǐjiào", zy: "ㄅㄧˇ ㄐㄧㄠˋ", pos: "Adv", en: "relatively; comparatively", exTC: "這家店的東西比較便宜。", exPY: "Zhè jiā diàn de dōngxi bǐjiào piányi.", exEN: "Things at this shop are relatively cheaper." },
+          { id: "8-8", tc: "刷卡", py: "shuākǎ", zy: "ㄕㄨㄚ ㄎㄚˇ", pos: "V-O", en: "to pay by credit card", exTC: "請問這裡可以刷卡嗎？", exPY: "Qǐngwèn zhèlǐ kěyǐ shuākǎ ma?", exEN: "Excuse me, can I pay by card here?" }
+        ],
+        reading: {
+          titleTC: "買新手機",
+          titlePY: "Mǎi Xīn Shǒujī",
+          titleEN: "Buying a New Smartphone",
+          lines: [
+            { sp: "大文", tc: "我的舊手機壞了，我想去買一支新手機。", py: "Wǒ de jiù shǒujī huài le, wǒ xiǎng qù mǎi yì zhī xīn shǒujī.", zy: "ㄨㄛˇ ㄉㄜ˙ ㄐㄧㄡˋ ㄕㄡˇ ㄐㄧ ㄏㄨㄞˋ ㄌㄜ˙，ㄨㄛˇ ㄒㄧㄤˇ ㄑㄩˋ ㄇㄞˇ ㄧˋ ㄓ ㄒㄧㄣ ㄕㄡˇ ㄐㄧ。", en: "My old phone broke, so I want to buy a new smartphone." },
+            { sp: "友美", tc: "你喜歡什麼顏色的？白色的很好看！", py: "Nǐ xǐhuan shénme yánsè de? Báisè de hěn hǎokàn!", zy: "ㄋㄧˇ ㄒㄧˇ ㄏㄨㄢ˙ ㄕㄣˊ ㄇㄜ˙ ㄧㄢˊ ㄙㄜˋ ㄉㄜ˙？ㄅㄞˊ ㄙㄜˋ ㄉㄜ˙ ㄏㄣˇ ㄏㄠˇ ㄎㄢˋ！", en: "What color do you like? The white one looks great!" },
+            { sp: "大文", tc: "雖然白色的很漂亮，但是比較貴。請問這裡可以刷卡嗎？", py: "Suīrán báisè de hěn piàoliang, dànshì bǐjiào guì. Qǐngwèn zhèlǐ kěyǐ shuākǎ ma?", zy: "ㄙㄨㄟ ㄖㄢˊ ㄅㄞˊ ㄙㄜˋ ㄉㄜ˙ ㄏㄣˇ ㄆㄧㄠˋ ㄌㄧㄤ˙，ㄉㄢˋ ㄕˋ ㄅㄧˇ ㄐㄧㄠˋ ㄍㄨㄟˋ。ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄌㄧˇ ㄎㄜˇ ㄧˇ ㄕㄨㄚ ㄎㄚˇ ㄇㄚ˙？", en: "Although the white one is pretty, it's more expensive. May I pay by card here?" }
+          ]
+        },
+        grammar: [
+          { pattern: "雖然...，但是... (Although..., but...)", exp: "In Mandarin, 雖然 and 但是 are used together as a pair to show contrast.", exTC: "這支手機雖然貴，但是很好用。", exEN: "Although this phone is expensive, it works very well." },
+          { pattern: "比較 + Vs (Relatively / More...)", exp: "Used to make a mild or implicit comparison.", exTC: "這家店的手機比較便宜。", exEN: "Phones at this shop are cheaper." }
+        ],
+        sentences: [
+          { tiles: ["請問", "這裡", "可以", "刷卡", "嗎", "？"], ans: "請問這裡可以刷卡嗎？", en: "Excuse me, can I pay by card here?", hint: "Start with 請問." },
+          { tiles: ["這支", "手機", "雖然", "貴", "，", "但是", "很", "好看", "。"], ans: "這支手機雖然貴，但是很好看。", en: "Although this phone is expensive, it looks very nice.", hint: "Pair 雖然 with 但是." }
+        ]
+      },
+      {
+        id: 9,
+        badge: "第 9 課",
+        titleTC: "台灣的天氣怎麼樣？",
+        titleEN: "How Is the Weather in Taiwan?",
+        topic: "Weather, Seasons & Comparative 比",
+        vocab: [
+          { id: "9-1", tc: "天氣", py: "tiānqì", zy: "ㄊㄧㄢ ㄑㄧˋ", pos: "N", en: "weather", exTC: "台北今天的天氣怎麼樣？", exPY: "Táiběi jīntiān de tiānqì zěnmeyàng?", exEN: "How is Taipei's weather today?" },
+          { id: "9-2", tc: "怎麼樣", py: "zěnmeyàng", zy: "ㄗㄣˇ ㄇㄜ˙ ㄧㄤˋ", pos: "Qw", en: "how is it; what do you think", exTC: "這家餐廳的菜怎麼樣？", exPY: "Zhè jiā cāntīng de cài zěnmeyàng?", exEN: "How is the food at this restaurant?" },
+          { id: "9-3", tc: "冷", py: "lěng", zy: "ㄌㄥˇ", pos: "Vs", en: "cold", exTC: "今天比昨天冷多了。", exPY: "Jīntiān bǐ zuótiān lěng duō le.", exEN: "Today is much colder than yesterday." },
+          { id: "9-4", tc: "熱", py: "rè", zy: "ㄖㄜˋ", pos: "Vs", en: "hot", exTC: "台灣的夏天非常熱。", exPY: "Táiwān de xiàtiān fēicháng rè.", exEN: "Taiwan's summer is extremely hot." },
+          { id: "9-5", tc: "下雨", py: "xiàyǔ", zy: "ㄒㄧㄚˋ ㄩˇ", pos: "V-O", en: "to rain", exTC: "外面下雨了，記得帶雨傘。", exPY: "Wàimiàn xiàyǔ le, jìde dài yǔsǎn.", exEN: "It's raining outside, remember to bring an umbrella." },
+          { id: "9-6", tc: "比", py: "bǐ", zy: "ㄅㄧˇ", pos: "Prep", en: "compared to", exTC: "台北的冬天比高雄冷。", exPY: "Táiběi de dōngtiān bǐ Gāoxióng lěng.", exEN: "Taipei's winter is colder than Kaohsiung's." },
+          { id: "9-7", tc: "舒服", py: "shūfu", zy: "ㄕㄨ ㄈㄨ˙", pos: "Vs", en: "comfortable", exTC: "秋天的天氣不冷也不熱，很舒服。", exPY: "Qiūtiān de tiānqì bù lěng yě bú rè, hěn shūfu.", exEN: "Autumn weather is neither cold nor hot, very comfortable." },
+          { id: "9-8", tc: "冬天", py: "dōngtiān", zy: "ㄉㄨㄥ ㄊㄧㄢ", pos: "N", en: "winter", exTC: "台北的冬天常常下雨。", exPY: "Táiběi de dōngtiān chángcháng xiàyǔ.", exEN: "Taipei's winter often rains." }
+        ],
+        reading: {
+          titleTC: "台灣的四季",
+          titlePY: "Táiwān de Sìjì",
+          titleEN: "Taiwan's Four Seasons",
+          lines: [
+            { sp: "旁白", tc: "台灣有春夏秋冬四個季節。夏天很熱，常常有颱風。", py: "Táiwān yǒu chūn xià qiū dōng sì gè jìjié. Xiàtiān hěn rè, chángcháng yǒu táifēng.", zy: "ㄊㄞˊ ㄨㄢ ㄧㄡˇ ㄔㄨㄣ ㄒㄧㄚˋ ㄑㄧㄡ ㄉㄨㄥ ㄙˋ ㄍㄜ˙ ㄐㄧˋ ㄐㄧㄝˊ。ㄒㄧㄚˋ ㄊㄧㄢ ㄏㄣˇ ㄖㄜˋ，ㄔㄤˊ ㄔㄤˊ ㄧㄡˇ ㄊㄞˊ ㄈㄥ。", en: "Taiwan has four seasons. Summer is very hot and often has typhoons." },
+            { sp: "旁白", tc: "秋天的天氣不冷也不熱，最舒服！", py: "Qiūtiān de tiānqì bù lěng yě bú rè, zuì shūfu!", zy: "ㄑㄧㄡ ㄊㄧㄢ ㄉㄜ˙ ㄊㄧㄢ ㄑㄧˋ ㄅㄨˋ ㄌㄥˇ ㄧㄝˇ ㄅㄨˊ ㄖㄜˋ，ㄗㄨㄟˋ ㄕㄨ ㄈㄨ˙！", en: "Autumn weather is neither cold nor hot, the most comfortable!" },
+            { sp: "旁白", tc: "台北的冬天比高雄冷，而且常常下雨。", py: "Táiběi de dōngtiān bǐ Gāoxióng lěng, érqiě chángcháng xiàyǔ.", zy: "ㄊㄞˊ ㄅㄟˇ ㄉㄜ˙ ㄉㄨㄥ ㄊㄧㄢ ㄅㄧˇ ㄍㄠ ㄒㄩㄥˊ ㄌㄥˇ，ㄦˊ ㄑㄧㄝˇ ㄔㄤˊ ㄔㄤˊ ㄒㄧㄚˋ ㄩˇ。", en: "Taipei's winter is colder than Kaohsiung's, and it often rains." }
+          ]
+        },
+        grammar: [
+          { pattern: "A + 比 + B + Vs (+ 一點 / 多了)", exp: "Never put 很 before the adjective in a 比 comparison! Add 多了 (much more) or 一點 (a little) after it.", exTC: "今天比昨天冷多了。", exEN: "Today is much colder than yesterday." },
+          { pattern: "Topic + 怎麼樣?", exp: "Asks for a description or opinion ('How is...?').", exTC: "台北的天氣怎麼樣？", exEN: "How is Taipei's weather?" }
+        ],
+        sentences: [
+          { tiles: ["台北", "的", "冬天", "比", "高雄", "冷", "。"], ans: "台北的冬天比高雄冷。", en: "Taipei's winter is colder than Kaohsiung's.", hint: "Do not use 很 in a 比 sentence." },
+          { tiles: ["外面", "下雨", "了", "，", "記得", "帶", "雨傘", "。"], ans: "外面下雨了，記得帶雨傘。", en: "It's raining outside, remember to bring an umbrella.", hint: "下雨 + 了." }
+        ]
+      },
+      {
+        id: 10,
+        badge: "第 10 課",
+        titleTC: "我感冒了",
+        titleEN: "I Caught a Cold",
+        topic: "Health, Seeing a Doctor & Giving Advice",
+        vocab: [
+          { id: "10-1", tc: "感冒", py: "gǎnmào", zy: "ㄍㄢˇ ㄇㄠˋ", pos: "V/N", en: "to catch a cold; a cold", exTC: "天氣變冷了，我感冒了。", exPY: "Tiānqì biàn lěng le, wǒ gǎnmào le.", exEN: "The weather turned cold and I caught a cold." },
+          { id: "10-2", tc: "看醫生", py: "kàn yīshēng", zy: "ㄎㄢˋ ㄧ ㄕㄥ", pos: "V-O", en: "to see a doctor", exTC: "你發燒了，快去看醫生吧！", exPY: "Nǐ fāshāo le, kuài qù kàn yīshēng ba!", exEN: "You have a fever, hurry and see a doctor!" },
+          { id: "10-3", tc: "不舒服", py: "bù shūfu", zy: "ㄅㄨˋ ㄕㄨ ㄈㄨ˙", pos: "Vs", en: "unwell; uncomfortable", exTC: "我今天身體有一點不舒服。", exPY: "Wǒ jīntiān shēntǐ yǒuyìdiǎn bù shūfu.", exEN: "I feel a little unwell today." },
+          { id: "10-4", tc: "發燒", py: "fāshāo", zy: "ㄈㄚ ㄕㄠ", pos: "V-O", en: "to have a fever", exTC: "他昨天晚上開始發燒。", exPY: "Tā zuótiān wǎnshang kāishǐ fāshāo.", exEN: "He started having a fever last night." },
+          { id: "10-5", tc: "頭疼", py: "tóuténg", zy: "ㄊㄡˊ ㄊㄥˊ", pos: "Vs", en: "headache", exTC: "我又頭疼又咳嗽。", exPY: "Wǒ yòu tóuténg yòu késou.", exEN: "I have both a headache and a cough." },
+          { id: "10-6", tc: "吃藥", py: "chīyào", zy: "ㄔ ㄧㄠˋ", pos: "V-O", en: "to take medicine", exTC: "三餐飯後要記得吃藥。", exPY: "Sāncān fànhòu yào jìde chīyào.", exEN: "Remember to take medicine after meals." },
+          { id: "10-7", tc: "休息", py: "xiūxi", zy: "ㄒㄧㄡ ㄒㄧ˙", pos: "V", en: "to rest", exTC: "醫生叫我多喝水、多休息。", exPY: "Yīshēng jiào wǒ duō hē shuǐ, duō xiūxi.", exEN: "The doctor told me to drink more water and rest more." },
+          { id: "10-8", tc: "健保卡", py: "jiànbǎokǎ", zy: "ㄐㄧㄢˋ ㄅㄠˇ ㄎㄚˇ", pos: "N", en: "National Health Insurance card", exTC: "在台灣看醫生要帶健保卡。", exPY: "Zài Táiwān kàn yīshēng yào dài jiànbǎokǎ.", exEN: "In Taiwan you need your NHI card to see a doctor." }
+        ],
+        reading: {
+          titleTC: "大文看醫生",
+          titlePY: "Dàwén Kàn Yīshēng",
+          titleEN: "Dawen Sees a Doctor",
+          lines: [
+            { sp: "醫生", tc: "你哪裡不舒服？", py: "Nǐ nǎlǐ bù shūfu?", zy: "ㄋㄧˇ ㄋㄚˇ ㄌㄧˇ ㄅㄨˋ ㄕㄨ ㄈㄨ˙？", en: "Where do you feel unwell?" },
+            { sp: "大文", tc: "醫生，我昨天開始頭疼，今天早上還發燒了。", py: "Yīshēng, wǒ zuótiān kāishǐ tóuténg, jīntiān zǎoshang hái fāshāo le.", zy: "ㄧ ㄕㄥ，ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄎㄞ ㄕˇ ㄊㄡˊ ㄊㄥˊ，ㄐㄧㄣ ㄊㄧㄢ ㄗㄠˇ ㄕㄤ˙ ㄏㄞˊ ㄈㄚ ㄕㄠ ㄌㄜ˙。", en: "Doctor, I started having a headache yesterday, and got a fever this morning." },
+            { sp: "醫生", tc: "你感冒了。回家以後要準時吃藥、多喝水、多休息。", py: "Nǐ gǎnmào le. Huíjiā yǐhòu yào zhǔnshí chīyào, duō hē shuǐ, duō xiūxi.", zy: "ㄋㄧˇ ㄍㄢˇ ㄇㄠˋ ㄌㄜ˙。ㄏㄨㄟˊ ㄐㄧㄚ ㄧˇ ㄏㄡˋ ㄧㄠˋ ㄓㄨㄣˇ ㄕˊ ㄔ ㄧㄠˋ、ㄉㄨㄛ ㄏㄜ ㄕㄨㄟˇ、ㄉㄨㄛ ㄒㄧㄡ ㄒㄧ˙。", en: "You caught a cold. After going home, take medicine on time, drink more water, and rest more." }
+          ]
+        },
+        grammar: [
+          { pattern: "多 + Verb (Do more of an action)", exp: "Place 多 before a verb to encourage doing something more.", exTC: "感冒的時候要多喝水、多休息。", exEN: "When you have a cold, drink more water and rest more." },
+          { pattern: "Sentence-final 了 (New Situation)", exp: "Indicates a change of state or new development.", exTC: "他感冒了，今天不能來上課。", exEN: "He caught a cold and can't come to class today." }
+        ],
+        sentences: [
+          { tiles: ["醫生", "叫", "我", "多", "喝水", "、", "多", "休息", "。"], ans: "醫生叫我多喝水、多休息。", en: "The doctor told me to drink more water and rest more.", hint: "Put 多 before each verb." },
+          { tiles: ["他", "感冒", "了", "，", "今天", "不能", "來", "上課", "。"], ans: "他感冒了，今天不能來上課。", en: "He caught a cold and can't come to class today.", hint: "感冒 + 了." }
+        ]
+      },
+      {
+        id: 11,
+        badge: "第 11 課",
+        titleTC: "祝你一路順風",
+        titleEN: "Wish You a Safe Journey",
+        topic: "Farewells, Airport, Flights & Good Wishes",
+        vocab: [
+          { id: "11-1", tc: "祝", py: "zhù", zy: "ㄓㄨˋ", pos: "V", en: "to wish", exTC: "祝你一路順風！", exPY: "Zhù nǐ yílù shùnfēng!", exEN: "Wish you a smooth journey!" },
+          { id: "11-2", tc: "一路順風", py: "yílù shùnfēng", zy: "ㄧˊ ㄌㄨˋ ㄕㄨㄣˋ ㄈㄥ", pos: "IE", en: "have a safe/pleasant trip", exTC: "明天你要回國了，祝你一路順風！", exPY: "Míngtiān nǐ yào huíguó le, zhù nǐ yílù shùnfēng!", exEN: "You're returning home tomorrow, have a safe flight!" },
+          { id: "11-3", tc: "機場", py: "jīchǎng", zy: "ㄐㄧ ㄔㄤˇ", pos: "N", en: "airport", exTC: "我們去桃園機場送大文。", exPY: "Wǒmen qù Táoyuán Jīchǎng sòng Dàwén.", exEN: "We're going to Taoyuan Airport to see Dawen off." },
+          { id: "11-4", tc: "飛機", py: "fēijī", zy: "ㄈㄟ ㄐㄧ", pos: "N", en: "airplane", exTC: "飛機下午三點起飛。", exPY: "Fēijī xiàwǔ sān diǎn qǐfēi.", exEN: "The plane takes off at 3:00 PM." },
+          { id: "11-5", tc: "行李", py: "xíngli", zy: "ㄒㄧㄥˊ ㄌㄧˇ", pos: "N", en: "luggage; baggage", exTC: "你的行李都整理好了嗎？", exPY: "Nǐ de xíngli dōu zhěnglǐ hǎo le ma?", exEN: "Is your luggage all packed?" },
+          { id: "11-6", tc: "護照", py: "hùzhào", zy: "ㄏㄨˋ ㄓㄠˋ", pos: "N", en: "passport", exTC: "出國一定要記得帶護照。", exPY: "Chūguó yídìng yào jìde dài hùzhào.", exEN: "When going abroad, remember to bring your passport." },
+          { id: "11-7", tc: "聯絡", py: "liánluò", zy: "ㄌㄧㄢˊ ㄌㄨㄛˋ", pos: "V", en: "to contact; stay in touch", exTC: "到了美國以後別忘了跟我聯絡！", exPY: "Dào le Měiguó yǐhòu bié wàng le gēn wǒ liánluò!", exEN: "After arriving in the US, don't forget to contact me!" },
+          { id: "11-8", tc: "捨不得", py: "shěbude", zy: "ㄕㄜˇ ㄅㄨˋ ㄉㄜ˙", pos: "Vs", en: "reluctant to part with", exTC: "大家都很捨不得你離開台灣。", exPY: "Dàjiā dōu hěn shěbude nǐ líkāi Táiwān.", exEN: "Everyone is reluctant to see you leave Taiwan." }
+        ],
+        reading: {
+          titleTC: "在機場送行",
+          titlePY: "Zài Jīchǎng Sòngxíng",
+          titleEN: "Seeing a Friend Off at the Airport",
+          lines: [
+            { sp: "友美", tc: "大文，你的行李和護照都帶好了嗎？", py: "Dàwén, nǐ de xíngli hé hùzhào dōu dài hǎo le ma?", zy: "ㄉㄚˋ ㄨㄣˊ，ㄋㄧˇ ㄉㄜ˙ ㄒㄧㄥˊ ㄌㄧˇ ㄏㄜˊ ㄏㄨˋ ㄓㄠˋ ㄉㄡ ㄉㄞˋ ㄏㄠˇ ㄌㄜ˙ ㄇㄚ˙？", en: "Dawen, do you have your luggage and passport ready?" },
+            { sp: "大文", tc: "都帶好了！謝謝你們特地來機場送我，我真捨不得離開台灣。", py: "Dōu dài hǎo le! Xièxie nǐmen tèdì lái jīchǎng sòng wǒ, wǒ zhēn shěbude líkāi Táiwān.", zy: "ㄉㄡ ㄉㄞˋ ㄏㄠˇ ㄌㄜ˙！ㄒㄧㄝˋ ㄒㄧㄝ˙ ㄋㄧˇ ㄇㄣ˙ ㄊㄜˋ ㄉㄧˋ ㄌㄞˊ ㄐㄧ ㄔㄤˇ ㄙㄨㄥˋ ㄨㄛˇ，ㄨㄛˇ ㄓㄣ ㄕㄜˇ ㄅㄨˋ ㄉㄜ˙ ㄌㄧˊ ㄎㄞ ㄊㄞˊ ㄨㄢ。", en: "All ready! Thank you for coming to the airport to see me off; I'm really reluctant to leave Taiwan." },
+            { sp: "友美", tc: "到了美國以後一定要跟我們聯絡！祝你一路順風！", py: "Dào le Měiguó yǐhòu yídìng yào gēn wǒmen liánluò! Zhù nǐ yílù shùnfēng!", zy: "ㄉㄠˋ ㄌㄜ˙ ㄇㄟˇ ㄍㄨㄛˊ ㄧˇ ㄏㄡˋ ㄧˊ ㄉㄧㄥˋ ㄧㄠˋ ㄍㄣ ㄨㄛˇ ㄇㄣ˙ ㄌㄧㄢˊ ㄌㄨㄛˋ！ㄓㄨˋ ㄋㄧˇ ㄧˊ ㄌㄨˋ ㄕㄨㄣˋ ㄈㄥ！", en: "Be sure to stay in touch once you arrive in the US! Have a safe flight!" }
+          ]
+        },
+        grammar: [
+          { pattern: "Action + 以後 (yǐhòu) — After doing...", exp: "Placed after a verb phrase to indicate 'after [action] happens'.", exTC: "到了美國以後，請給我打電話。", exEN: "After arriving in the US, please call me." },
+          { pattern: "跟 + Person + 聯絡", exp: "跟 introduces the person you are contacting or interacting with.", exTC: "我們常常在網路上聯絡。", exEN: "We often keep in touch online." }
+        ],
+        sentences: [
+          { tiles: ["祝", "你", "一路順風", "，", "常", "聯絡", "！"], ans: "祝你一路順風，常聯絡！", en: "Wish you a safe trip, keep in touch often!", hint: "Start with 祝 + Person." },
+          { tiles: ["出國", "一定要", "記得", "帶", "護照", "。"], ans: "出國一定要記得帶護照。", en: "When going abroad, be sure to remember your passport.", hint: "一定要 + 記得..." }
+        ]
+      },
+      {
+        id: 12,
+        badge: "第 12 課",
+        titleTC: "台灣好玩的地方很多",
+        titleEN: "Taiwan Has Many Fun Places",
+        topic: "Sightseeing, Night Markets & Experiences (過)",
+        vocab: [
+          { id: "12-1", tc: "地方", py: "dìfang", zy: "ㄉㄧˋ ㄈㄤ", pos: "N", en: "place", exTC: "台灣好玩的地方很多。", exPY: "Táiwān hǎowán de dìfang hěn duō.", exEN: "Taiwan has many fun places." },
+          { id: "12-2", tc: "好玩", py: "hǎowán", zy: "ㄏㄠˇ ㄨㄢˊ", pos: "Vs", en: "fun; interesting", exTC: "墾丁又漂亮又好玩。", exPY: "Kěndīng yòu piàoliang yòu hǎowán.", exEN: "Kenting is both pretty and fun." },
+          { id: "12-3", tc: "夜市", py: "yèshì", zy: "ㄧㄝˋ ㄕˋ", pos: "N", en: "night market", exTC: "你去過士林夜市嗎？", exPY: "Nǐ qù guo Shìlín Yèshì ma?", exEN: "Have you ever been to Shilin Night Market?" },
+          { id: "12-4", tc: "小吃", py: "xiǎochī", zy: "ㄒㄧㄠˇ ㄔ", pos: "N", en: "local snacks; street food", exTC: "台南的小吃非常有名。", exPY: "Táinán de xiǎochī fēicháng yǒumíng.", exEN: "Tainan's street snacks are very famous." },
+          { id: "12-5", tc: "風景", py: "fēngjǐng", zy: "ㄈㄥ ㄐㄧㄥˇ", pos: "N", en: "scenery", exTC: "日月潭的風景美極了！", exPY: "Rìyuètán de fēngjǐng měi jí le!", exEN: "The scenery at Sun Moon Lake is extraordinarily beautiful!" },
+          { id: "12-6", tc: "過", py: "guo", zy: "ㄍㄨㄛ˙", pos: "Ptc", en: "experiential particle (have done)", exTC: "我吃過台灣的牛肉麵。", exPY: "Wǒ chī guo Táiwān de niúròumiàn.", exEN: "I have eaten Taiwanese beef noodles before." },
+          { id: "12-7", tc: "有名", py: "yǒumíng", zy: "ㄧㄡˇ ㄇㄧㄥˊ", pos: "Vs", en: "famous", exTC: "台北101是很有名的地標。", exPY: "Táiběi 101 shì hěn yǒumíng de dìbiāo.", exEN: "Taipei 101 is a very famous landmark." },
+          { id: "12-8", tc: "爬山", py: "páshān", zy: "ㄆㄚˊ ㄕㄢ", pos: "V-O", en: "to hike; climb a mountain", exTC: "週末我們去陽明山爬山吧！", exPY: "Zhōumò wǒmen qù Yángmíngshān páshān ba!", exEN: "Let's go hiking at Yangmingshan this weekend!" }
+        ],
+        reading: {
+          titleTC: "介紹台灣",
+          titlePY: "Jièshào Táiwān",
+          titleEN: "Introducing Taiwan",
+          lines: [
+            { sp: "大文", tc: "台灣好玩的地方很多！你去過哪些地方？", py: "Táiwān hǎowán de dìfang hěn duō! Nǐ qù guo nǎxiē dìfang?", zy: "ㄊㄞˊ ㄨㄢ ㄏㄠˇ ㄨㄢˊ ㄉㄜ˙ ㄉㄧˋ ㄈㄤ ㄏㄣˇ ㄉㄨㄛ！ㄋㄧˇ ㄑㄩˋ ㄍㄨㄛ˙ ㄋㄚˇ ㄒㄧㄝ ㄉㄧˋ ㄈㄤ？", en: "Taiwan has many fun places! Which places have you been to?" },
+            { sp: "友美", tc: "我去過日月潭和台南。日月潭的風景真漂亮，台南的小吃也太好吃了！", py: "Wǒ qù guo Rìyuètán hé Táinán. Rìyuètán de fēngjǐng zhēn piàoliang, Táinán de xiǎochī yě tài hǎochī le!", zy: "ㄨㄛˇ ㄑㄩˋ ㄍㄨㄛ˙ ㄖˋ ㄩㄝˋ ㄊㄢˊ ㄏㄜˊ ㄊㄞˊ ㄋㄢˊ。ㄖˋ ㄩㄝˋ ㄊㄢˊ ㄉㄜ˙ ㄈㄥ ㄐㄧㄥˇ ㄓㄣ ㄆㄧㄠˋ ㄌㄧㄤ˙，ㄊㄞˊ ㄋㄢˊ ㄉㄜ˙ ㄒㄧㄠˇ ㄔ ㄧㄝˇ ㄊㄞˋ ㄏㄠˇ ㄔ ㄌㄜ˙！", en: "I've been to Sun Moon Lake and Tainan. Sun Moon Lake's scenery is so pretty, and Tainan's snacks are so delicious!" }
+          ]
+        },
+        grammar: [
+          { pattern: "Verb + 過 (guo) — Past Experience", exp: "Indicates having had the experience of doing something before. Negate with 沒(有) + V + 過.", exTC: "我吃過小籠包，沒吃過臭豆腐。", exEN: "I have eaten xiaolongbao, but haven't eaten stinky tofu." },
+          { pattern: "Vs + 極了 (jí le) — Extremely...", exp: "Intensifier placed after stative verbs ('extremely / extraordinarily').", exTC: "花蓮的風景美極了！", exEN: "Hualien's scenery is extraordinarily beautiful!" }
+        ],
+        sentences: [
+          { tiles: ["台灣", "好玩", "的", "地方", "很多", "。"], ans: "台灣好玩的地方很多。", en: "Taiwan has many fun places.", hint: "Adjective + 的 + Noun." },
+          { tiles: ["你", "以前", "去過", "台南", "吃", "小吃", "嗎", "？"], ans: "你以前去過台南吃小吃嗎？", en: "Have you been to Tainan to eat snacks before?", hint: "Verb + 過." }
+        ]
+      },
+      {
+        id: 13,
+        badge: "第 13 課",
+        titleTC: "過新年",
+        titleEN: "Celebrating Chinese New Year",
+        topic: "Lunar New Year Traditions, Red Envelopes & Culture",
+        vocab: [
+          { id: "13-1", tc: "過新年", py: "guò xīnnián", zy: "ㄍㄨㄛˋ ㄒㄧㄣ ㄋㄧㄢˊ", pos: "V-O", en: "to celebrate New Year", exTC: "台灣人過新年非常熱鬧。", exPY: "Táiwānrén guò xīnnián fēicháng rènao.", exEN: "Taiwanese people celebrate New Year in a very lively way." },
+          { id: "13-2", tc: "熱鬧", py: "rènao", zy: "ㄖㄜˋ ㄋㄠ˙", pos: "Vs", en: "lively; bustling", exTC: "過年的時候大街上很熱鬧。", exPY: "Guònián de shíhou dàjiē shàng hěn rènao.", exEN: "During New Year the main streets are very bustling." },
+          { id: "13-3", tc: "紅包", py: "hóngbāo", zy: "ㄏㄨㄥˊ ㄅㄠ", pos: "N", en: "red envelope (gift money)", exTC: "小朋友過年最喜歡拿紅包。", exPY: "Xiǎopéngyou guònián zuì xǐhuan ná hóngbāo.", exEN: "Kids love receiving red envelopes the most during New Year." },
+          { id: "13-4", tc: "年夜飯", py: "niányèfàn", zy: "ㄋㄧㄢˊ ㄧㄝˋ ㄈㄢˋ", pos: "N", en: "New Year's Eve reunion dinner", exTC: "除夕晚上全家人一起吃年夜飯。", exPY: "Chúxī wǎnshang quánjiārén yìqǐ chī niányèfàn.", exEN: "On New Year's Eve the whole family eats reunion dinner together." },
+          { id: "13-5", tc: "恭喜發財", py: "gōngxǐ fācái", zy: "ㄍㄨㄥ ㄒㄧˇ ㄈㄚ ㄘㄞˊ", pos: "IE", en: "wishing you prosperity", exTC: "新年快樂！恭喜發財！", exPY: "Xīnnián kuàilè! Gōngxǐ fācái!", exEN: "Happy New Year! Wishing you wealth and prosperity!" },
+          { id: "13-6", tc: "放鞭炮", py: "fàng biānpào", zy: "ㄈㄤˋ ㄅㄧㄢ ㄆㄠˋ", pos: "V-O", en: "to set off firecrackers", exTC: "過年的時候大家會放鞭炮。", exPY: "Guònián de shíhou dàjiā huì fàng biānpào.", exEN: "During New Year people set off firecrackers." },
+          { id: "13-7", tc: "全家", py: "quánjiā", zy: "ㄑㄩㄢˊ ㄐㄧㄚ", pos: "N", en: "whole family", exTC: "過年是全家團圓的日子。", exPY: "Guònián shì quánjiā tuányuán de rìzi.", exEN: "New Year is a day for the whole family to reunite." },
+          { id: "13-8", tc: "傳統", py: "chuántǒng", zy: "ㄔㄨㄢˊ ㄊㄨㄥˇ", pos: "N/Vs", en: "tradition; traditional", exTC: "這是台灣重要的傳統節日。", exPY: "Zhè shì Táiwān zhòngyào de chuántǒng jiérì.", exEN: "This is an important traditional festival in Taiwan." }
+        ],
+        reading: {
+          titleTC: "熱鬧的農曆新年",
+          titlePY: "Rènao de Nónglì Xīnnián",
+          titleEN: "Lively Lunar New Year",
+          lines: [
+            { sp: "旁白", tc: "農曆新年是台灣最重要的傳統節日。", py: "Nónglì xīnnián shì Táiwān zuì zhòngyào de chuántǒng jiérì.", zy: "ㄋㄨㄥˊ ㄌㄧˋ ㄒㄧㄣ ㄋㄧㄢˊ ㄕˋ ㄊㄞˊ ㄨㄢ ㄗㄨㄟˋ ㄓㄨㄥˋ ㄧㄠˋ ㄉㄜ˙ ㄔㄨㄢˊ ㄊㄨㄥˇ ㄐㄧㄝˊ ㄖˋ。", en: "Lunar New Year is Taiwan's most important traditional festival." },
+            { sp: "旁白", tc: "除夕晚上，全家人會回家一起吃豐盛的年夜飯。", py: "Chúxī wǎnshang, quánjiārén huì huíjiā yìqǐ chī fēngshèng de niányèfàn.", zy: "ㄔㄨˊ ㄒㄧ ㄨㄢˇ ㄕㄤ˙，ㄑㄩㄢˊ ㄐㄧㄚ ㄖㄣˊ ㄏㄨㄟˋ ㄏㄨㄟˊ ㄐㄧㄚ ㄧˋ ㄑㄧˇ ㄔ ㄈㄥ ㄕㄥˋ ㄉㄜ˙ ㄋㄧㄢˊ ㄧㄝˋ ㄈㄢˋ。", en: "On New Year's Eve, the whole family returns home to eat a sumptuous reunion dinner together." },
+            { sp: "志明", tc: "新年快樂！恭喜發財！大文，今年來我家一起過新年吧！", py: "Xīnnián kuàilè! Gōngxǐ fācái! Dàwén, jīnnián lái wǒ jiā yìqǐ guò xīnnián ba!", zy: "ㄒㄧㄣ ㄋㄧㄢˊ ㄎㄨㄞˋ ㄌㄜˋ！ㄍㄨㄥ ㄒㄧˇ ㄈㄚ ㄘㄞˊ！ㄉㄚˋ ㄨㄣˊ，ㄐㄧㄣ ㄋㄧㄢˊ ㄌㄞˊ ㄨㄛˇ ㄐㄧㄚ ㄧˋ ㄑㄧˇ ㄍㄨㄛˋ ㄒㄧㄣ ㄋㄧㄢˊ ㄅㄚ˙！", en: "Happy New Year! Wishing you prosperity! Dawen, come celebrate New Year at my house this year!" }
+          ]
+        },
+        grammar: [
+          { pattern: "...的時候 (de shíhou) — When / During...", exp: "Placed after a time word, verb, or clause to mean 'when...'.", exTC: "過新年的時候，大家都會說恭喜發財。", exEN: "During New Year, everyone says 'Wishing you prosperity'." },
+          { pattern: "最 + Vs (Superlative: The most...)", exp: "Place 最 before a stative verb to express 'the most...'.", exTC: "新年是最熱鬧的節日。", exEN: "New Year is the liveliest festival." }
+        ],
+        sentences: [
+          { tiles: ["除夕", "晚上", "全家人", "一起", "吃", "年夜飯", "。"], ans: "除夕晚上全家人一起吃年夜飯。", en: "On New Year's Eve the whole family eats reunion dinner together.", hint: "Time + Subject + 一起 + Verb." },
+          { tiles: ["祝", "大家", "新年快樂", "、", "恭喜發財", "！"], ans: "祝大家新年快樂、恭喜發財！", en: "Wish everyone a Happy New Year and prosperity!", hint: "祝 + Everyone + Greetings." }
+        ]
+      },
+      {
+        id: 14,
+        badge: "第 14 課",
+        titleTC: "搬新家",
+        titleEN: "Moving to a New House",
+        topic: "Renting Apartments, Furniture & Housewarming",
+        vocab: [
+          { id: "14-1", tc: "搬家", py: "bānjiā", zy: "ㄅㄢ ㄐㄧㄚ", pos: "V-O", en: "to move house", exTC: "志明上個週末搬新家了。", exPY: "Zhìmíng shàng gè zhōumò bān xīnjiā le.", exEN: "Zhiming moved into a new house last weekend." },
+          { id: "14-2", tc: "公寓", py: "gōngyù", zy: "ㄍㄨㄥ ㄩˋ", pos: "N", en: "apartment", exTC: "他租了一間離捷運站很近的公寓。", exPY: "Tā zū le yì jiān lí jiéyùnzhàn hěn jìn de gōngyù.", exEN: "He rented an apartment close to the MRT station." },
+          { id: "14-3", tc: "房租", py: "fángzū", zy: "ㄈㄤˊ ㄗㄨ", pos: "N", en: "rent", exTC: "這間公寓的房租很合理。", exPY: "Zhè jiān gōngyù de fángzū hěn hélǐ.", exEN: "The rent for this apartment is very reasonable." },
+          { id: "14-4", tc: "客廳", py: "kètīng", zy: "ㄎㄜˋ ㄊㄧㄥ", pos: "N", en: "living room", exTC: "新家的客廳又大又明亮。", exPY: "Xīnjiā de kètīng yòu dà yòu míngliàng.", exEN: "The living room of the new house is big and bright." },
+          { id: "14-5", tc: "廚房", py: "chúfáng", zy: "ㄔㄨˊ ㄈㄤˊ", pos: "N", en: "kitchen", exTC: "我很喜歡在廚房自己做菜。", exPY: "Wǒ hěn xǐhuan zài chúfáng zìjǐ zuòcài.", exEN: "I like cooking by myself in the kitchen." },
+          { id: "14-6", tc: "家具", py: "jiājù", zy: "ㄐㄧㄚ ㄐㄩˋ", pos: "N", en: "furniture", exTC: "房間裡面的家具都是新的。", exPY: "Fángjiān lǐmiàn de jiājù dōu shì xīn de.", exEN: "The furniture inside the room is all new." },
+          { id: "14-7", tc: "整理", py: "zhěnglǐ", zy: "ㄓㄥˇ ㄌㄧˇ", pos: "V", en: "to tidy up; organize", exTC: "我們幫他一起整理新家。", exPY: "Wǒmen bāng tā yìqǐ zhěnglǐ xīnjiā.", exEN: "We helped him organize his new home." },
+          { id: "14-8", tc: "環境", py: "huánjìng", zy: "ㄏㄨㄢˊ ㄐㄧㄥˋ", pos: "N", en: "environment; surroundings", exTC: "這裡的環境非常安靜。", exPY: "Zhèlǐ de huánjìng fēicháng ānjìng.", exEN: "The environment here is very quiet." }
+        ],
+        reading: {
+          titleTC: "參觀志明的新家",
+          titlePY: "Cānguān Zhìmíng de Xīnjiā",
+          titleEN: "Visiting Zhiming's New Home",
+          lines: [
+            { sp: "友美", tc: "志明，恭喜你搬新家！你的公寓真漂亮！", py: "Zhìmíng, gōngxǐ nǐ bān xīnjiā! Nǐ de gōngyù zhēn piàoliang!", zy: "ㄓˋ ㄇㄧㄥˊ，ㄍㄨㄥ ㄒㄧˇ ㄋㄧˇ ㄅㄢ ㄒㄧㄣ ㄐㄧㄚ！ㄋㄧˇ ㄉㄜ˙ ㄍㄨㄥ ㄩˋ ㄓㄣ ㄆㄧㄠˋ ㄌㄧㄤ˙！", en: "Zhiming, congrats on moving into your new home! Your apartment is really pretty!" },
+            { sp: "志明", tc: "謝謝！這裡不但離學校很近，而且環境也很安靜。", py: "Xièxie! Zhèlǐ búdàn lí xuéxiào hěn jìn, érqiě huánjìng yě hěn ānjìng.", zy: "ㄒㄧㄝˋ ㄒㄧㄝ˙！ㄓㄜˋ ㄌㄧˇ ㄅㄨˊ ㄉㄢˋ ㄌㄧˊ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄏㄣˇ ㄐㄧㄣˋ，ㄦˊ ㄑㄧㄝˇ ㄏㄨㄢˊ ㄐㄧㄥˋ ㄧㄝˇ ㄏㄣˇ ㄢ ㄐㄧㄥˋ。", en: "Thanks! Not only is it close to school, the environment is also very quiet." },
+            { sp: "大文", tc: "客廳這麼大，週末我們可以在這裡一起看電影、聊天！", py: "Kètīng zhème dà, zhōumò wǒmen kěyǐ zài zhèlǐ yìqǐ kàn diànyǐng, liáotiān!", zy: "ㄎㄜˋ ㄊㄧㄥ ㄓㄜˋ ㄇㄜ˙ ㄉㄚˋ，ㄓㄡ ㄇㄛˋ ㄨㄛˇ ㄇㄣ˙ ㄎㄜˇ ㄧˇ ㄗㄞˋ ㄓㄜˋ ㄌㄧˇ ㄧˋ ㄑㄧˇ ㄎㄢˋ ㄉㄧㄢˋ ㄧㄥˇ、ㄌㄧㄠˊ ㄊㄧㄢ！", en: "The living room is so big; on weekends we can watch movies and chat here together!" }
+          ]
+        },
+        grammar: [
+          { pattern: "不但...，而且... (Not only..., but also...)", exp: "Connects two progressive or additive clauses.", exTC: "這間公寓不但便宜，而且很乾淨。", exEN: "This apartment is not only cheap, but also very clean." },
+          { pattern: "幫 + Person + Verb (Help someone do...)", exp: "Use 幫 to express assisting someone with an action.", exTC: "朋友們都來幫我搬家。", exEN: "Friends all came to help me move house." }
+        ],
+        sentences: [
+          { tiles: ["這間", "公寓", "不但", "便宜", "，", "而且", "很", "安靜", "。"], ans: "這間公寓不但便宜，而且很安靜。", en: "This apartment is not only cheap, but also very quiet.", hint: "Pair 不但 with 而且." },
+          { tiles: ["我們", "週末", "去", "幫", "他", "整理", "新家", "。"], ans: "我們週末去幫他整理新家。", en: "We're going to help him tidy up his new house this weekend.", hint: "幫 + Person + Action." }
+        ]
+      },
+      {
+        id: 15,
+        badge: "第 15 課",
+        titleTC: "旅遊計畫",
+        titleEN: "Travel Plans",
+        topic: "Vacations, High Speed Rail & Future Intentions",
+        vocab: [
+          { id: "15-1", tc: "旅遊", py: "lǚyóu", zy: "ㄌㄩˇ ㄧㄡˊ", pos: "V/N", en: "to travel; tourism", exTC: "暑假我想去台灣東部旅遊。", exPY: "Shǔjià wǒ xiǎng qù Táiwān dōngbù lǚyóu.", exEN: "During summer break I want to travel to eastern Taiwan." },
+          { id: "15-2", tc: "計畫", py: "jìhuà", zy: "ㄐㄧˋ ㄏㄨㄚˋ", pos: "N/V", en: "plan; to plan", exTC: "你有什麼暑假旅遊計畫？", exPY: "Nǐ yǒu shénme shǔjià lǚyóu jìhuà?", exEN: "What summer travel plans do you have?" },
+          { id: "15-3", tc: "打算", py: "dǎsuàn", zy: "ㄉㄚˇ ㄙㄨㄢˋ", pos: "V/N", en: "to plan; to intend", exTC: "我打算下個月去花蓮玩。", exPY: "Wǒ dǎsuàn xià gè yuè qù Huālián wán.", exEN: "I plan to visit Hualien next month." },
+          { id: "15-4", tc: "高鐵", py: "gāotiě", zy: "ㄍㄠ ㄊㄧㄝˇ", pos: "N", en: "High Speed Rail (THSR)", exTC: "從台北坐高鐵到台南只要兩小時。", exPY: "Cóng Táiběi zuò gāotiě dào Táinán zhǐ yào liǎng xiǎoshí.", exEN: "Taking the High Speed Rail from Taipei to Tainan takes only 2 hours." },
+          { id: "15-5", tc: "先...再...", py: "xiān...zài...", zy: "ㄒㄧㄢ...ㄗㄞˋ...", pos: "Adv", en: "first..., and then...", exTC: "我們先去台南，再去高雄。", exPY: "Wǒmen xiān qù Táinán, zài qù Gāoxióng.", exEN: "We'll go to Tainan first, and then to Kaohsiung." },
+          { id: "15-6", tc: "一定", py: "yídìng", zy: "ㄧˊ ㄉㄧㄥˋ", pos: "Adv", en: "definitely; certainly", exTC: "有機會我一定再去台灣！", exPY: "Yǒu jīhuì wǒ yídìng zài qù Táiwān!", exEN: "When I have the chance, I will definitely go to Taiwan again!" },
+          { id: "15-7", tc: "照相", py: "zhàoxiàng", zy: "ㄓㄠˋ ㄒㄧㄤˋ", pos: "V-O", en: "to take photos", exTC: "風景這麼美，我們一起照相吧！", exPY: "Fēngjǐng zhème měi, wǒmen yìqǐ zhàoxiàng ba!", exEN: "The scenery is so pretty, let's take a photo together!" },
+          { id: "15-8", tc: "愉快", py: "yúkuài", zy: "ㄩˊ ㄎㄨㄞˋ", pos: "Vs", en: "pleasant; joyful", exTC: "祝你們旅途愉快！", exPY: "Zhù nǐmen lǚtú yúkuài!", exEN: "Wish you a pleasant journey!" }
+        ],
+        reading: {
+          titleTC: "環島旅遊計畫",
+          titlePY: "Huándǎo Lǚyóu Jìhuà",
+          titleEN: "Round-the-Island Travel Plan",
+          lines: [
+            { sp: "友美", tc: "下個星期就放假了，你有什麼旅遊計畫？", py: "Xià gè xīngqī jiù fàngjià le, nǐ yǒu shénme lǚyóu jìhuà?", zy: "ㄒㄧㄚˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧ ㄐㄧㄡˋ ㄈㄤˋ ㄐㄧㄚˋ ㄌㄜ˙，ㄋㄧˇ ㄧㄡˇ ㄕㄣˊ ㄇㄜ˙ ㄌㄩˇ ㄧㄡˊ ㄐㄧˋ ㄏㄨㄚˋ？", en: "Vacation starts next week, what travel plans do you have?" },
+            { sp: "大文", tc: "我打算先坐高鐵去台南吃小吃，再去花蓮看風景、照相。", py: "Wǒ dǎsuàn xiān zuò gāotiě qù Táinán chī xiǎochī, zài qù Huālián kàn fēngjǐng, zhàoxiàng.", zy: "ㄨㄛˇ ㄉㄚˇ ㄙㄨㄢˋ ㄒㄧㄢ ㄗㄨㄛˋ ㄍㄠ ㄊㄧㄝˇ ㄑㄩˋ ㄊㄞˊ ㄋㄢˊ ㄔ ㄒㄧㄠˇ ㄔ，ㄗㄞˋ ㄑㄩˋ ㄏㄨㄚ ㄌㄧㄢˊ ㄎㄢˋ ㄈㄥ ㄐㄧㄥˇ、ㄓㄠˋ ㄒㄧㄤˋ。", en: "I plan to first take the High Speed Rail to Tainan to eat snacks, and then go to Hualien to see the scenery and take photos." },
+            { sp: "友美", tc: "太棒了！那裡一定很好玩，祝你們旅途愉快！", py: "Tài bàng le! Nàlǐ yídìng hěn hǎowán, zhù nǐmen lǚtú yúkuài!", zy: "ㄊㄞˋ ㄅㄤˋ ㄌㄜ˙！ㄋㄚˋ ㄌㄧˇ ㄧˊ ㄉㄧㄥˋ ㄏㄣˇ ㄏㄠˇ ㄨㄢˊ，ㄓㄨˋ ㄋㄧˇ ㄇㄣ˙ ㄌㄩˇ ㄊㄨˊ ㄩˊ ㄎㄨㄞˋ！", en: "Awesome! It will definitely be super fun there, wish you a pleasant journey!" }
+          ]
+        },
+        grammar: [
+          { pattern: "Subject + 打算 + Verb Phrase", exp: "Expresses future intention or plans ('to plan / intend to').", exTC: "我打算明年夏天去台灣旅遊。", exEN: "I plan to travel to Taiwan next summer." },
+          { pattern: "先 + Action 1 + ，再 + Action 2", exp: "Indicates sequential order ('first do A, then do B').", exTC: "我們先坐高鐵去台南，再去高雄。", exEN: "We'll take the HSR to Tainan first, and then go to Kaohsiung." }
+        ],
+        sentences: [
+          { tiles: ["我", "打算", "坐", "高鐵", "去", "台南", "旅遊", "。"], ans: "我打算坐高鐵去台南旅遊。", en: "I plan to take the High Speed Rail to Tainan to travel.", hint: "Subject + 打算 + Transport + Destination." },
+          { tiles: ["我們", "先", "逛夜市", "，", "再", "去", "看", "風景", "。"], ans: "我們先逛夜市，再去看風景。", en: "We'll stroll the night market first, and then go see the scenery.", hint: "Use 先...再..." }
+        ]
+      }
+    ];
+
+    const TONES_REF = [
+      { name: "1st Tone 第一聲", desc: "High & Level (5-5)", ex: "媽", py: "mā", zy: "ㄇㄚ", en: "mother", color: "#1D7A68", path: "M 15 22 L 105 22" },
+      { name: "2nd Tone 第二聲", desc: "Rising (3-5)", ex: "麻", py: "má", zy: "ㄇㄚˊ", en: "hemp", color: "#0284C7", path: "M 15 58 Q 60 45 105 20" },
+      { name: "3rd Tone 第三聲", desc: "Low Dipping (2-1-4)", ex: "馬", py: "mǎ", zy: "ㄇㄚˇ", en: "horse", color: "#D97706", path: "M 15 55 Q 50 84 105 32" },
+      { name: "4th Tone 第四聲", desc: "Sharp Falling (5-1)", ex: "罵", py: "mà", zy: "ㄇㄚˋ", en: "to scold", color: "#E04F3E", path: "M 15 18 L 105 80" },
+      { name: "Neutral 輕聲", desc: "Short & Light", ex: "嗎", py: "ma", zy: "ㄇㄚ˙", en: "question ptc", color: "#64748B", path: "M 54 50 A 6 6 0 1 0 66 50 A 6 6 0 1 0 54 50" }
+    ];
+
+    const ZHUYIN_INITIALS = [
+      { zy: "ㄅ", py: "b", w: "爸爸" }, { zy: "ㄆ", py: "p", w: "朋友" }, { zy: "ㄇ", py: "m", w: "媽媽" }, { zy: "ㄈ", py: "f", w: "飯店" },
+      { zy: "ㄉ", py: "d", w: "大文" }, { zy: "ㄊ", py: "t", w: "台灣" }, { zy: "ㄋ", py: "n", w: "你好" }, { zy: "ㄌ", py: "l", w: "老師" },
+      { zy: "ㄍ", py: "g", w: "高興" }, { zy: "ㄎ", py: "k", w: "咖啡" }, { zy: "ㄏ", py: "h", w: "好喝" },
+      { zy: "ㄐ", py: "j", w: "捷運" }, { zy: "ㄑ", py: "q", w: "請問" }, { zy: "ㄒ", py: "x", w: "學校" },
+      { zy: "ㄓ", py: "zh", w: "中文" }, { zy: "ㄔ", py: "ch", w: "吃飯" }, { zy: "ㄕ", py: "sh", w: "生日" }, { zy: "ㄖ", py: "r", w: "日本" },
+      { zy: "ㄗ", py: "z", w: "早上" }, { zy: "ㄘ", py: "c", w: "菜單" }, { zy: "ㄙ", py: "s", w: "送禮" }
+    ];
+
+    const ZHUYIN_FINALS = [
+      { zy: "ㄧ", py: "i", w: "一" }, { zy: "ㄨ", py: "u", w: "五" }, { zy: "ㄩ", py: "ü", w: "魚" },
+      { zy: "ㄚ", py: "a", w: "八" }, { zy: "ㄛ", py: "o", w: "我" }, { zy: "ㄜ", py: "e", w: "喝" }, { zy: "ㄝ", py: "ê", w: "謝謝" },
+      { zy: "ㄞ", py: "ai", w: "買" }, { zy: "ㄟ", py: "ei", w: "杯" }, { zy: "ㄠ", py: "ao", w: "好" }, { zy: "ㄡ", py: "ou", w: "有" },
+      { zy: "ㄢ", py: "an", w: "看" }, { zy: "ㄣ", py: "en", w: "人" }, { zy: "ㄤ", py: "ang", w: "忙" }, { zy: "ㄥ", py: "eng", w: "冷" }, { zy: "ㄦ", py: "er", w: "二" }
+    ];
+
+    const SANDHI_RULES = [
+      {
+        title: "1. Third Tone Sandhi (3rd + 3rd → 2nd + 3rd)",
+        desc: "When two 3rd-tone syllables occur together, the first shifts to a rising 2nd tone in speech.",
+        ex: [
+          { tc: "你好", w: "nǐ hǎo", s: "ní hǎo", en: "hello" },
+          { tc: "很冷", w: "hěn lěng", s: "hén lěng", en: "very cold" },
+          { tc: "買筆", w: "mǎi bǐ", s: "mái bǐ", en: "buy a pen" }
+        ]
+      },
+      {
+        title: "2. Tone Change of 不 (bù → bú before 4th tone)",
+        desc: "不 is 4th tone by default, but becomes 2nd tone (bú) when followed by another 4th-tone word.",
+        ex: [
+          { tc: "不是", w: "bù shì", s: "bú shì", en: "is not" },
+          { tc: "不要", w: "bù yào", s: "bú yào", en: "don't want" },
+          { tc: "不錯", w: "bù cuò", s: "bú cuò", en: "pretty good" }
+        ]
+      },
+      {
+        title: "3. Tone Change of 一 (yī → yí / yì)",
+        desc: "一 becomes 2nd tone (yí) before a 4th tone, and 4th tone (yì) before 1st, 2nd, or 3rd tones.",
+        ex: [
+          { tc: "一個", w: "yī gè", s: "yí gè", en: "one item" },
+          { tc: "一杯", w: "yī bēi", s: "yì bēi", en: "one cup" },
+          { tc: "一本", w: "yī běn", s: "yì běn", en: "one book" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & SAFE STORAGE
+    // =========================================================================
+    const STORE_KEY = "shidai_huayu_1_state";
+    const defaultState = {
+      xp: 0,
+      streak: 1,
+      lastDate: new Date().toDateString(),
+      mastered: {},
+      quizzes: {},
+      sentences: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORE_KEY);
+        if (!raw) return { ...defaultState };
+        const data = JSON.parse(raw);
+        const today = new Date().toDateString();
+        if (data.lastDate !== today) {
+          const yest = new Date(Date.now() - 86400000).toDateString();
+          data.streak = data.lastDate === yest ? (data.streak || 1) + 1 : 1;
+          data.lastDate = today;
+        }
+        return { ...defaultState, ...data };
+      } catch (err) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+    let currentLessonId = 1; // 1..15 or 'all'
+    let currentTab = "vocab";
+    let speechRate = 1.0;
+
+    // Module UI states
+    let vocabMode = "cards"; // 'cards' | 'list'
+    let vocabSearch = "";
+    let cardIndex = 0;
+    let cardFlipped = false;
+
+    let readingRuby = "pinyin"; // 'pinyin' | 'zhuyin' | 'none'
+    let readingEnglish = true;
+
+    let builderState = {};
+    let quizState = null;
+
+    // Lesson Pronunciation Practice UI state
+    let pronScope = "vocab"; // 'vocab' | 'dialogue'
+    let pronIndex = 0;
+    let pronRecording = false;
+    let pronResult = null;
+    let toneDrillState = null;
+    let activeRecognition = null;
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage quota / sandbox error
+      }
+      updateHUD();
+      renderSidebar();
+    }
+
+    function awardXP(pts, msg) {
+      state.xp += pts;
+      saveState();
+      if (msg) showToast(`+${pts} XP • ${msg}`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    // =========================================================================
+    // 3. WEB SPEECH API (zh-TW)
+    // =========================================================================
+    let twVoice = null;
+    function initVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      twVoice =
+        voices.find(v => v.lang === "zh-TW" && v.name.includes("Google")) ||
+        voices.find(v => v.lang === "zh-TW") ||
+        voices.find(v => v.lang.toLowerCase().includes("zh-tw")) ||
+        voices.find(v => v.lang.toLowerCase().startsWith("zh")) ||
+        null;
+    }
+
+    if ("speechSynthesis" in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    }
+
+    function speak(text, rateOverride = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Audio playback is not supported in this browser.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-TW";
+        if (twVoice) u.voice = twVoice;
+        u.rate = rateOverride !== null ? rateOverride : speechRate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    // =========================================================================
+    // 4. DATA ACCESSORS
+    // =========================================================================
+    function getLesson() {
+      if (currentLessonId === "all") {
+        return {
+          id: "all",
+          badge: "全冊總複習",
+          titleTC: "時代華語第一冊總複習",
+          titleEN: "All Lessons Review (Lessons 1–15)",
+          topic: "Comprehensive Book 1 Review",
+          vocab: LESSONS.flatMap(l => l.vocab),
+          reading: {
+            titleTC: "全冊精選對話",
+            titlePY: "Quáncè Jīngxuǎn Duìhuà",
+            titleEN: "Selected Dialogues Across Lessons 1–15",
+            lines: LESSONS.slice(0, 8).map(l => ({
+              sp: `第${l.id}課`,
+              tc: l.reading.lines[0].tc,
+              py: l.reading.lines[0].py,
+              zy: l.reading.lines[0].zy,
+              en: l.reading.lines[0].en
+            }))
+          },
+          grammar: LESSONS.flatMap(l => l.grammar.slice(0, 1)),
+          sentences: LESSONS.flatMap(l => l.sentences.slice(0, 1))
+        };
+      }
+      return LESSONS.find(l => l.id === currentLessonId) || LESSONS[0];
+    }
+
+    function getMasteryPct(lesson) {
+      if (!lesson.vocab.length) return 0;
+      const count = lesson.vocab.filter(v => state.mastered[v.id]).length;
+      return Math.round((count / lesson.vocab.length) * 100);
+    }
+
+    function getGlobalStats() {
+      const all = LESSONS.flatMap(l => l.vocab);
+      const masteredCount = all.filter(v => state.mastered[v.id]).length;
+      const pct = all.length ? Math.round((masteredCount / all.length) * 100) : 0;
+      const quizzesCount = Object.keys(state.quizzes).length;
+      const level = Math.floor(state.xp / 150) + 1;
+      return { total: all.length, masteredCount, pct, quizzesCount, level };
+    }
+
+    // =========================================================================
+    // 5. UI SHELL UPDATES (HUD, SIDEBAR, HERO)
+    // =========================================================================
+    function syncHeaderHeight() {
+      const header = document.getElementById("topHeader");
+      if (header) {
+        document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+      }
+    }
+
+    function updateHUD() {
+      const stats = getGlobalStats();
+      document.getElementById("hudLevel").textContent = stats.level;
+      document.getElementById("hudStreak").textContent = state.streak;
+      document.getElementById("hudXP").textContent = state.xp;
+      document.getElementById("sidebarPctText").textContent = `${stats.pct}% Mastered`;
+      document.getElementById("sidebarPctBar").style.width = `${stats.pct}%`;
+
+      const lesson = getLesson();
+      document.getElementById("heroBadge").textContent = lesson.badge;
+      document.getElementById("heroMastery").textContent = `${getMasteryPct(lesson)}% Mastered`;
+      document.getElementById("heroTopic").textContent = lesson.topic;
+      document.getElementById("heroTitleTC").textContent = lesson.titleTC;
+      document.getElementById("heroTitleEN").textContent = lesson.titleEN;
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById("lessonList");
+      const stats = getGlobalStats();
+      let html = `
+        <button class="lesson-btn all-btn ${currentLessonId === "all" ? "active" : ""}" onclick="selectLesson('all')">
+          <div>
+            <div class="l-num">ALL LESSONS 1–15</div>
+            <div class="l-tc">全冊總複習 Review</div>
+          </div>
+          <span class="l-badge">${stats.pct}%</span>
+        </button>
+        <div style="font-size:11px; font-weight:800; color:var(--stone-400); padding:8px 6px 2px;">LESSONS 1 – 15</div>
+      `;
+
+      LESSONS.forEach(l => {
+        const pct = getMasteryPct(l);
+        const passed = !!state.quizzes[l.id];
+        html += `
+          <button class="lesson-btn ${currentLessonId === l.id ? "active" : ""}" onclick="selectLesson(${l.id})">
+            <div style="min-width:0; flex:1;">
+              <div class="l-num">第 ${l.id} 課 ${passed ? "✅" : ""}</div>
+              <div class="l-tc" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${l.titleTC}</div>
+              <div class="l-en" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${l.titleEN}</div>
+            </div>
+            <span class="l-badge ${pct === 100 ? "done" : ""}">${pct}%</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectLesson(id) {
+      currentLessonId = id;
+      cardIndex = 0;
+      cardFlipped = false;
+      vocabSearch = "";
+      quizState = null;
+      pronIndex = 0;
+      pronResult = null;
+      toneDrillState = null;
+      stopPronunciationMic();
+      updateHUD();
+      renderSidebar();
+      renderModule();
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      stopPronunciationMic();
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      renderModule();
+    }
+
+    // =========================================================================
+    // 6. MODULE RENDERERS
+    // =========================================================================
+    function renderModule() {
+      const root = document.getElementById("moduleContainer");
+      if (currentTab === "vocab") renderVocab(root);
+      else if (currentTab === "pronunciation") renderPronunciation(root);
+      else if (currentTab === "reading") renderReading(root);
+      else if (currentTab === "grammar") renderGrammar(root);
+      else if (currentTab === "quiz") renderQuiz(root);
+      else if (currentTab === "progress") renderProgress(root);
+    }
+
+    // --- TAB 1: VOCABULARY & FLASHCARDS ---
+    function renderVocab(root) {
+      const lesson = getLesson();
+      const words = lesson.vocab;
+      if (cardIndex >= words.length) cardIndex = 0;
+      const w = words[cardIndex];
+      const isMastered = !!state.mastered[w.id];
+
+      const filteredWords = words.filter(item =>
+        !vocabSearch.trim() ||
+        item.tc.includes(vocabSearch) ||
+        item.py.toLowerCase().includes(vocabSearch.toLowerCase()) ||
+        item.en.toLowerCase().includes(vocabSearch.toLowerCase())
+      );
+
+      root.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="toolbar">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn ${vocabMode === "cards" ? "btn-jade" : "btn-outline"}" onclick="setVocabMode('cards')">🃏 Flashcards</button>
+              <button class="btn ${vocabMode === "list" ? "btn-jade" : "btn-outline"}" onclick="setVocabMode('list')">📋 Word List (${words.length})</button>
+            </div>
+            ${
+              vocabMode === "list"
+                ? `<input type="text" class="search-input" placeholder="Search 漢字, Pinyin, English..." value="${escapeAttr(vocabSearch)}" oninput="onVocabSearch(this.value)" />`
+                : `<div style="font-size:12px; font-weight:700; color:var(--stone-500);">Mastered: <span style="color:var(--jade-700);">${words.filter(x => state.mastered[x.id]).length} / ${words.length}</span></div>`
+            }
+          </div>
+
+          ${
+            vocabMode === "cards"
+              ? `
+            <div class="flashcard-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--stone-500); margin-bottom:8px;">
+                <span>Card ${cardIndex + 1} of ${words.length}</span>
+                <span>Tap card to flip ↻</span>
+              </div>
+
+              <div class="flashcard-scene" onclick="flipCard()">
+                <div class="flashcard-inner ${cardFlipped ? "flipped" : ""}">
+                  <!-- Front -->
+                  <div class="flashcard-face flashcard-front ${isMastered ? "mastered" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="background:var(--bg-cream); color:var(--stone-600); font-size:12px; font-weight:800; padding:4px 10px; border-radius:8px;">${w.pos}</span>
+                      <button class="btn btn-jade-soft" style="padding:8px 12px;" onclick="event.stopPropagation(); speak('${w.tc}')">🔊 Listen</button>
+                    </div>
+                    <div>
+                      <div class="fc-word-tc">${w.tc}</div>
+                      <div class="fc-word-py">${w.py}</div>
+                      <div class="fc-word-zy">${w.zy}</div>
+                    </div>
+                    <div style="text-align:center; font-size:12px; color:var(--stone-400);">Click anywhere on card to reveal meaning &amp; example</div>
+                  </div>
+
+                  <!-- Back -->
+                  <div class="flashcard-face flashcard-back">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                      <div>
+                        <span style="font-size:24px; font-weight:900;">${w.tc}</span>
+                        <span style="font-size:14px; color:var(--jade-200); margin-left:8px;">${w.py}</span>
+                      </div>
+                      <button class="btn" style="background:rgba(255,255,255,0.16); color:#fff; padding:6px 12px;" onclick="event.stopPropagation(); speak('${w.tc}')">🔊 Word</button>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                      <div>
+                        <div style="font-size:11px; text-transform:uppercase; color:var(--jade-200); font-weight:800;">Meaning</div>
+                        <div style="font-size:22px; font-weight:800; margin-top:2px;">${w.en}</div>
+                      </div>
+
+                      <div class="fc-example-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                          <span style="font-size:11px; font-weight:800; color:var(--jade-200);">EXAMPLE SENTENCE</span>
+                          <button class="btn btn-jade" style="padding:4px 10px; font-size:11px;" onclick="event.stopPropagation(); speak('${w.exTC}')">🔊 Sentence</button>
+                        </div>
+                        <div style="font-size:17px; font-weight:800;">${w.exTC}</div>
+                        <div style="font-size:12px; color:var(--jade-200); margin-top:2px;">${w.exPY}</div>
+                        <div style="font-size:12px; color:#E7E5E4; margin-top:3px;">${w.exEN}</div>
+                      </div>
+                    </div>
+
+                    <div style="text-align:center; font-size:12px; color:var(--jade-200);">Tap to flip back</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-top:16px;">
+                <button class="btn btn-outline" onclick="prevCard()">← Prev</button>
+                <button class="btn ${isMastered ? "btn-jade" : "btn-jade-soft"}" style="flex:1;" onclick="toggleMaster('${w.id}')">
+                  ${isMastered ? "✓ Mastered" : "☆ Mark as Mastered"}
+                </button>
+                <button class="btn btn-outline" onclick="nextCard()">Next →</button>
+              </div>
+            </div>
+          `
+              : `
+            <div class="vocab-grid">
+              ${filteredWords
+                .map(item => {
+                  const m = !!state.mastered[item.id];
+                  return `
+                  <div class="vocab-item-card ${m ? "mastered" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                      <div>
+                        <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                          <span style="font-size:24px; font-weight:900; color:var(--stone-900);">${item.tc}</span>
+                          <span style="font-size:14px; font-weight:700; color:var(--jade-600);">${item.py}</span>
+                          <span style="font-size:12px; color:var(--vermilion-600);">${item.zy}</span>
+                          <span style="font-size:11px; font-weight:700; background:var(--bg-cream); padding:2px 6px; border-radius:6px;">${item.pos}</span>
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:var(--stone-800); margin-top:4px;">${item.en}</div>
+                      </div>
+                      <div style="display:flex; gap:6px; flex-shrink:0;">
+                        <button class="btn btn-jade-soft" style="padding:6px 10px;" onclick="speak('${item.tc}')" title="Listen">🔊</button>
+                        <button class="btn ${m ? "btn-jade" : "btn-outline"}" style="padding:6px 10px;" onclick="toggleMaster('${item.id}')" title="Mark Mastered">✓</button>
+                      </div>
+                    </div>
+
+                    <div style="background:var(--bg-cream); padding:10px 12px; border-radius:12px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                      <div style="font-size:12px;">
+                        <div style="font-size:14px; font-weight:800; color:var(--stone-900);">${item.exTC}</div>
+                        <div style="color:var(--jade-700);">${item.exPY}</div>
+                        <div style="color:var(--stone-500); margin-top:2px;">${item.exEN}</div>
+                      </div>
+                      <button class="btn btn-outline" style="padding:4px 8px; font-size:12px; flex-shrink:0;" onclick="speak('${item.exTC}')">🔊</button>
+                    </div>
+                  </div>
+                `;
+                })
+                .join("")}
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function setVocabMode(m) { vocabMode = m; renderModule(); }
+    function onVocabSearch(val) { vocabSearch = val; renderModule(); }
+    function flipCard() { cardFlipped = !cardFlipped; renderModule(); }
+    function prevCard() {
+      const len = getLesson().vocab.length;
+      cardIndex = (cardIndex - 1 + len) % len;
+      cardFlipped = false;
+      renderModule();
+    }
+    function nextCard() {
+      const len = getLesson().vocab.length;
+      cardIndex = (cardIndex + 1) % len;
+      cardFlipped = false;
+      renderModule();
+    }
+    function toggleMaster(id) {
+      if (state.mastered[id]) {
+        delete state.mastered[id];
+        saveState();
+      } else {
+        state.mastered[id] = true;
+        awardXP(10, "Word Mastered!");
+      }
+      renderModule();
+    }
+
+    // --- TAB 2: PRONUNCIATION & TONE LAB ---
+    function getPronunciationItems() {
+      const lesson = getLesson();
+      if (pronScope === "dialogue") {
+        return lesson.reading.lines.map((line, i) => ({
+          id: `dlg-${lesson.id}-${i}`,
+          tag: `${line.sp} • Dialogue ${i + 1}`,
+          tc: line.tc,
+          py: line.py,
+          zy: line.zy,
+          en: line.en
+        }));
+      }
+      return lesson.vocab.map(v => ({
+        id: `voc-${v.id}`,
+        tag: `${v.pos} • Vocabulary`,
+        tc: v.tc,
+        py: v.py,
+        zy: v.zy,
+        en: v.en
+      }));
+    }
+
+    function parseSyllableTones(tc, py, zy) {
+      const chars = Array.from(tc).filter(ch => /[\u4e00-\u9fff]/.test(ch));
+      const pyParts = py.replace(/[，。！？、,.!?]/g, " ").trim().split(/\s+/).filter(Boolean);
+      const zyParts = zy.replace(/[，。！？、,.!?]/g, " ").trim().split(/\s+/).filter(Boolean);
+
+      return chars.map((ch, idx) => {
+        const p = pyParts[idx] || "";
+        const z = zyParts[idx] || "";
+        let tone = 5;
+        if (/[āēīōūǖĀĒĪŌŪǕ]/.test(p)) tone = 1;
+        else if (/[áéíóúǘÁÉÍÓÚǗ]|ˊ/.test(p + z)) tone = 2;
+        else if (/[ǎěǐǒǔǚǍĚǏǑǓǙ]|ˇ/.test(p + z)) tone = 3;
+        else if (/[àèìòùǜÀÈÌÒÙǛ]|ˋ/.test(p + z)) tone = 4;
+        else if (/˙/.test(z)) tone = 5;
+        else if (p) tone = 1;
+        const toneLabels = { 1: "1st ˉ", 2: "2nd ˊ", 3: "3rd ˇ", 4: "4th ˋ", 5: "Neutral ˙" };
+        return { ch, py: p, zy: z, tone, label: toneLabels[tone] };
+      });
+    }
+
+    function stopPronunciationMic() {
+      if (activeRecognition) {
+        try { activeRecognition.abort(); } catch (e) {}
+        activeRecognition = null;
+      }
+      pronRecording = false;
+    }
+
+    function startPronunciationMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        pronResult = {
+          unsupported: true,
+          msg: "Live microphone speech recognition is unavailable in this browser. Use Listen (1.0x) and Slow (0.65x) above to shadow aloud, then click 'Mark Practiced'!"
+        };
+        renderModule();
+        return;
+      }
+
+      if (pronRecording) {
+        stopPronunciationMic();
+        renderModule();
+        return;
+      }
+
+      const items = getPronunciationItems();
+      const target = items[pronIndex] || items[0];
+
+      try {
+        const rec = new SpeechRec();
+        activeRecognition = rec;
+        rec.lang = "zh-TW";
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+
+        pronRecording = true;
+        pronResult = null;
+        renderModule();
+
+        rec.onresult = (event) => {
+          pronRecording = false;
+          activeRecognition = null;
+          const transcripts = [];
+          for (let i = 0; i < event.results[0].length; i++) {
+            transcripts.push(event.results[0][i].transcript);
+          }
+          const bestSpoken = transcripts[0] || "";
+          const score = evaluateMandarinMatch(target.tc, transcripts);
+          const passed = score >= 75;
+          pronResult = {
+            spoken: bestSpoken,
+            score,
+            passed
+          };
+          if (passed) {
+            const pKey = `pron_${target.id}`;
+            if (!state.sentences[pKey]) {
+              state.sentences[pKey] = true;
+              awardXP(15, `Pronunciation Matched (${score}%)!`);
+            } else {
+              showToast(`Great pronunciation! ${score}% match`);
+            }
+          }
+          renderModule();
+        };
+
+        rec.onerror = (event) => {
+          pronRecording = false;
+          activeRecognition = null;
+          pronResult = {
+            error: true,
+            msg: event.error === "not-allowed"
+              ? "Microphone access was blocked. Allow microphone permission in your browser or use Shadowing Self-Check below."
+              : "Could not hear speech clearly. Speak closer to your mic and try again!"
+          };
+          renderModule();
+        };
+
+        rec.onend = () => {
+          if (pronRecording) {
+            pronRecording = false;
+            activeRecognition = null;
+            renderModule();
+          }
+        };
+
+        rec.start();
+      } catch (err) {
+        pronRecording = false;
+        showToast("Unable to start microphone.");
+        renderModule();
+      }
+    }
+
+    function evaluateMandarinMatch(expected, candidates) {
+      const clean = (str) => str.replace(/[\s，。！？、,.!?；：「」『』（）()]/g, "");
+      const expClean = clean(expected);
+      if (!expClean) return 100;
+
+      let best = 0;
+      candidates.forEach(cand => {
+        const candClean = clean(cand);
+        if (!candClean) return;
+        if (candClean === expClean || candClean.includes(expClean)) {
+          best = 100;
+          return;
+        }
+        const expChars = Array.from(expClean);
+        let matched = 0;
+        expChars.forEach(ch => {
+          if (candClean.includes(ch)) matched++;
+        });
+        const pct = Math.round((matched / expChars.length) * 100);
+        if (pct > best) best = pct;
+      });
+      return best;
+    }
+
+    function markPronSelfCheck() {
+      const items = getPronunciationItems();
+      const target = items[pronIndex] || items[0];
+      const pKey = `pron_${target.id}`;
+      if (!state.sentences[pKey]) {
+        state.sentences[pKey] = true;
+        awardXP(10, "Pronunciation Practiced!");
+      } else {
+        showToast("Marked as practiced!");
+      }
+      pronIndex = (pronIndex + 1) % items.length;
+      pronResult = null;
+      renderModule();
+    }
+
+    function initToneEarDrill() {
+      const lesson = getLesson();
+      const candidates = lesson.vocab.filter(v => Array.from(v.tc).length >= 2);
+      const word = candidates[Math.floor(Math.random() * candidates.length)] || lesson.vocab[0];
+      const syllables = parseSyllableTones(word.tc, word.py, word.zy);
+      const correctSeq = syllables.map(s => `${s.tone}`).join("-");
+      const distractors = new Set([correctSeq]);
+      while (distractors.size < 4) {
+        const fake = syllables.map(() => Math.floor(Math.random() * 4) + 1).join("-");
+        distractors.add(fake);
+      }
+      toneDrillState = {
+        word,
+        syllables,
+        correctSeq,
+        options: shuffle(Array.from(distractors)),
+        chosen: null
+      };
+      speak(word.tc, 0.8);
+      renderModule();
+    }
+
+    function answerToneDrill(seq) {
+      if (!toneDrillState || toneDrillState.chosen) return;
+      toneDrillState.chosen = seq;
+      if (seq === toneDrillState.correctSeq) {
+        awardXP(10, "Tone Sequence Identified!");
+      }
+      renderModule();
+    }
+
+    function renderPronunciation(root) {
+      const lesson = getLesson();
+      const items = getPronunciationItems();
+      if (pronIndex >= items.length) pronIndex = 0;
+      const currentItem = items[pronIndex];
+      const syllables = parseSyllableTones(currentItem.tc, currentItem.py, currentItem.zy);
+      const practicedCount = items.filter(it => state.sentences[`pron_${it.id}`]).length;
+
+      if (!toneDrillState) {
+        const candidates = lesson.vocab.filter(v => Array.from(v.tc).length >= 2);
+        const word = candidates[0] || lesson.vocab[0];
+        const syls = parseSyllableTones(word.tc, word.py, word.zy);
+        const correctSeq = syls.map(s => `${s.tone}`).join("-");
+        const opts = new Set([correctSeq]);
+        while (opts.size < 4) {
+          opts.add(syls.map(() => Math.floor(Math.random() * 4) + 1).join("-"));
+        }
+        toneDrillState = {
+          word,
+          syllables: syls,
+          correctSeq,
+          options: shuffle(Array.from(opts)),
+          chosen: null
+        };
+      }
+
+      root.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <!-- Lesson-Specific Speaking & Pronunciation Practice -->
+          <div class="pron-studio-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="background:var(--jade-600); color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px;">${lesson.badge}</span>
+                  <h2 style="font-size:18px; font-weight:900; color:var(--stone-900);">Lesson Speaking &amp; Tone Practice (本課發音練習)</h2>
+                </div>
+                <p style="font-size:12px; color:var(--stone-600); margin-top:2px;">Listen to Taiwan Mandarin audio, inspect each syllable's tone, and speak into your mic to test pronunciation.</p>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn ${pronScope === "vocab" ? "btn-jade" : "btn-outline"}" style="padding:7px 12px; font-size:12px;" onclick="pronScope='vocab'; pronIndex=0; pronResult=null; stopPronunciationMic(); renderModule();">Vocabulary (${lesson.vocab.length})</button>
+                <button class="btn ${pronScope === "dialogue" ? "btn-jade" : "btn-outline"}" style="padding:7px 12px; font-size:12px;" onclick="pronScope='dialogue'; pronIndex=0; pronResult=null; stopPronunciationMic(); renderModule();">Dialogue Sentences (${lesson.reading.lines.length})</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; color:var(--stone-500);">
+              <span>Item ${pronIndex + 1} of ${items.length} • <span style="color:var(--jade-700);">${currentItem.tag}</span></span>
+              <span>Practiced: <strong style="color:var(--emerald-700);">${practicedCount} / ${items.length}</strong> ${state.sentences[`pron_${currentItem.id}`] ? "✅" : ""}</span>
+            </div>
+
+            <!-- Target Phrase & Syllable Breakdown -->
+            <div style="background:#fff; border:1px solid var(--stone-200); border-radius:18px; padding:20px; text-align:center; display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:${pronScope === "vocab" ? "42px" : "24px"}; font-weight:900; color:var(--stone-900); line-height:1.25;">${currentItem.tc}</div>
+              <div style="font-size:16px; font-weight:800; color:var(--jade-600);">${currentItem.py}</div>
+              <div style="font-size:14px; font-weight:700; color:var(--vermilion-600);">${currentItem.zy}</div>
+              <div style="font-size:13px; color:var(--stone-600);">"${currentItem.en}"</div>
+
+              ${
+                syllables.length <= 8
+                  ? `<div class="syllable-row">
+                      ${syllables
+                        .map(
+                          s => `
+                        <button class="syllable-pill" onclick="speak('${s.ch}', 0.75)" title="Click to hear single character">
+                          <div style="font-size:20px; font-weight:900; color:var(--stone-900);">${s.ch}</div>
+                          <div style="font-size:12px; font-weight:700; color:var(--jade-700);">${s.py}</div>
+                          <div style="font-size:11px; color:var(--stone-500);">${s.zy}</div>
+                          <span class="tone-badge-${s.tone}" style="display:inline-block; margin-top:4px; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px;">${s.label}</span>
+                        </button>
+                      `
+                        )
+                        .join("")}
+                    </div>`
+                  : ""
+              }
+
+              <!-- Audio & Microphone Controls -->
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:6px;">
+                <button class="btn btn-jade" onclick="speak('${escapeAttr(currentItem.tc)}', 1.0)">🔊 Native (1.0x)</button>
+                <button class="btn btn-jade-soft" onclick="speak('${escapeAttr(currentItem.tc)}', 0.6)">🐢 Slow (0.6x)</button>
+                <button class="mic-btn ${pronRecording ? "recording" : ""}" onclick="startPronunciationMic()">
+                  ${pronRecording ? "⏹️ Listening... Speak Now" : "🎤 Record & Check"}
+                </button>
+              </div>
+            </div>
+
+            ${
+              pronResult
+                ? `<div class="pron-feedback-box ${pronResult.passed ? "pass" : "retry"}">
+                    ${
+                      pronResult.unsupported || pronResult.error
+                        ? `<div><strong>Note:</strong> ${pronResult.msg}</div>`
+                        : `<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                            <div>
+                              <div style="font-weight:900; font-size:14px;">${pronResult.passed ? `🎉 Excellent! ${pronResult.score}% Accuracy` : `🔄 ${pronResult.score}% Match — Try Again!`}</div>
+                              <div style="margin-top:2px;">Heard: <strong>「${pronResult.spoken || "(silence)"}」</strong> • Target: <strong>「${currentItem.tc}」</strong></div>
+                            </div>
+                            <button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="speak('${escapeAttr(currentItem.tc)}', 0.7)">🔊 Compare Audio</button>
+                          </div>`
+                    }
+                  </div>`
+                : ""
+            }
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="pronIndex=(pronIndex-1+${items.length})%${items.length}; pronResult=null; stopPronunciationMic(); renderModule();">← Prev Item</button>
+              <button class="btn btn-jade-soft" onclick="markPronSelfCheck()">✓ Mark Practiced &amp; Next</button>
+              <button class="btn btn-outline" onclick="pronIndex=(pronIndex+1)%${items.length}; pronResult=null; stopPronunciationMic(); renderModule();">Next Item →</button>
+            </div>
+          </div>
+
+          <!-- Lesson Tone Sequence Ear-Training -->
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:18px; font-weight:900;">Lesson Tone Ear-Training (本課聲調聽辨練習)</h2>
+                <p style="font-size:12px; color:var(--stone-500);">Listen to a word from <strong>${lesson.titleTC}</strong> and identify its tone pattern (1=ˉ, 2=ˊ, 3=ˇ, 4=ˋ).</p>
+              </div>
+              <button class="btn btn-jade-soft" onclick="initToneEarDrill()">🎲 New Word</button>
+            </div>
+
+            <div style="background:var(--bg-ivory); border:1px solid var(--stone-200); border-radius:16px; padding:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <button class="btn btn-jade" onclick="speak('${escapeAttr(toneDrillState.word.tc)}', 0.75)">🔊 Listen</button>
+                <div>
+                  <div style="font-size:24px; font-weight:900; color:var(--stone-900);">${toneDrillState.word.tc}</div>
+                  <div style="font-size:12px; color:var(--stone-500);">${toneDrillState.chosen ? `${toneDrillState.word.py} (${toneDrillState.word.zy}) — ${toneDrillState.word.en}` : "Select the matching tone numbers:"}</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${toneDrillState.options
+                  .map(opt => {
+                    let style = "";
+                    if (toneDrillState.chosen) {
+                      if (opt === toneDrillState.correctSeq) style = "background:var(--emerald-50); border-color:var(--emerald-500); color:var(--emerald-700);";
+                      else if (opt === toneDrillState.chosen) style = "background:var(--vermilion-50); border-color:var(--vermilion-500); color:var(--vermilion-600);";
+                    }
+                    return `<button class="btn btn-outline" style="font-weight:800; ${style}" onclick="answerToneDrill('${opt}')">Tones: ${opt}</button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:18px; font-weight:900;">Mandarin Four Tones &amp; Neutral Tone (華語聲調圖解)</h2>
+                <p style="font-size:12px; color:var(--stone-500);">Tap any tone card to hear standard Taiwan Mandarin pitch contours.</p>
+              </div>
+              <button class="btn btn-jade" onclick="speak('媽，麻，馬，罵，嗎', 0.75)">🔊 Play All 5 Tones (mā, má, mǎ, mà, ma)</button>
+            </div>
+
+            <div class="tone-grid">
+              ${TONES_REF.map(
+                t => `
+                <button class="tone-card" onclick="speak('${t.ex}')">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:${t.color};">
+                      <span>${t.name}</span>
+                      <span>🔊</span>
+                    </div>
+                    <div style="font-size:11px; color:var(--stone-500);">${t.desc}</div>
+                  </div>
+                  <svg viewBox="0 0 120 90" style="width:100%; height:76px; background:#fff; border-radius:10px; border:1px solid var(--stone-200);">
+                    <line x1="12" y1="20" x2="108" y2="20" stroke="#E7E5E4" stroke-dasharray="3" />
+                    <line x1="12" y1="50" x2="108" y2="50" stroke="#E7E5E4" stroke-dasharray="3" />
+                    <line x1="12" y1="80" x2="108" y2="80" stroke="#E7E5E4" stroke-dasharray="3" />
+                    <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="4" stroke-linecap="round" />
+                  </svg>
+                  <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                    <div>
+                      <span style="font-size:24px; font-weight:900; color:var(--stone-900);">${t.ex}</span>
+                      <span style="font-size:14px; font-weight:800; color:${t.color}; margin-left:6px;">${t.py}</span>
+                      <span style="font-size:12px; color:var(--stone-500); margin-left:4px;">${t.zy}</span>
+                    </div>
+                    <span style="font-size:11px; color:var(--stone-500);">${t.en}</span>
+                  </div>
+                </button>
+              `
+              ).join("")}
+            </div>
+          </div>
+
+          <div class="panel" style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <h2 style="font-size:18px; font-weight:900;">Zhuyin (注音符號) &amp; Pinyin Soundboard</h2>
+              <p style="font-size:12px; color:var(--stone-500);">Tap any Bopomofo symbol to hear an example word from 時代華語.</p>
+            </div>
+
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--jade-700); margin-bottom:8px;">INITIALS 聲母</div>
+              <div class="bopo-grid">
+                ${ZHUYIN_INITIALS.map(
+                  b => `
+                  <button class="bopo-btn" onclick="speak('${b.w}')">
+                    <div style="font-size:20px; font-weight:900; color:var(--vermilion-600);">${b.zy}</div>
+                    <div style="font-size:12px; font-weight:700; color:var(--jade-700);">${b.py}</div>
+                    <div style="font-size:11px; color:var(--stone-500);">${b.w}</div>
+                  </button>
+                `
+                ).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--jade-700); margin-bottom:8px;">FINALS 韻母</div>
+              <div class="bopo-grid">
+                ${ZHUYIN_FINALS.map(
+                  b => `
+                  <button class="bopo-btn" onclick="speak('${b.w}')">
+                    <div style="font-size:20px; font-weight:900; color:var(--vermilion-600);">${b.zy}</div>
+                    <div style="font-size:12px; font-weight:700; color:var(--jade-700);">${b.py}</div>
+                    <div style="font-size:11px; color:var(--stone-500);">${b.w}</div>
+                  </button>
+                `
+                ).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size:18px; font-weight:900; margin-bottom:4px;">Tone Sandhi Rules (變調規則)</h2>
+            <p style="font-size:12px; color:var(--stone-500); margin-bottom:14px;">Click any phrase to hear how tones naturally shift in connected Mandarin speech.</p>
+            <div class="sandhi-grid">
+              ${SANDHI_RULES.map(
+                r => `
+                <div style="background:var(--bg-ivory); border:1px solid var(--stone-200); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+                  <div>
+                    <div style="font-size:14px; font-weight:800; color:var(--jade-700);">${r.title}</div>
+                    <p style="font-size:12px; color:var(--stone-600); margin-top:4px;">${r.desc}</p>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    ${r.ex
+                      .map(
+                        item => `
+                      <button class="btn btn-outline" style="justify-content:space-between; width:100%; padding:8px 12px;" onclick="speak('${item.tc}')">
+                        <span>
+                          <strong style="font-size:15px;">${item.tc}</strong>
+                          <span style="font-size:12px; color:var(--stone-400); text-decoration:line-through; margin-left:6px;">${item.w}</span>
+                          <span style="font-size:12px; color:var(--vermilion-600); font-weight:800; margin-left:4px;">→ ${item.s}</span>
+                        </span>
+                        <span style="font-size:11px; color:var(--stone-500);">${item.en} 🔊</span>
+                      </button>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+              ).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- TAB 3: GUIDED READING & DIALOGUES ---
+    function renderReading(root) {
+      const reading = getLesson().reading;
+      root.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="toolbar">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span style="font-size:12px; font-weight:700; color:var(--stone-500);">Display:</span>
+              <button class="btn ${readingRuby === "pinyin" ? "btn-jade" : "btn-outline"}" onclick="setReadingRuby('pinyin')">Pinyin 拼音</button>
+              <button class="btn ${readingRuby === "zhuyin" ? "btn-vermilion" : "btn-outline"}" onclick="setReadingRuby('zhuyin')">Zhuyin 注音</button>
+              <button class="btn ${readingRuby === "none" ? "btn-jade" : "btn-outline"}" onclick="setReadingRuby('none')">Characters Only 漢字</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="toggleReadingEn()">${readingEnglish ? "🙈 Hide English" : "👁️ Show English"}</button>
+              <button class="btn btn-jade" onclick="speakPassage()">🔊 Read Full Passage</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div style="border-bottom:1px solid var(--stone-200); padding-bottom:12px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;">
+              <div>
+                <h2 style="font-size:22px; font-weight:900;">${reading.titleTC}</h2>
+                <div style="font-size:12px; font-weight:700; color:var(--jade-700);">${reading.titlePY} • ${reading.titleEN}</div>
+              </div>
+              <span style="font-size:12px; color:var(--stone-500);">💡 Tap underlined words for instant popup definitions</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              ${reading.lines
+                .map(
+                  line => `
+                <div class="dialogue-line">
+                  <div style="display:flex; gap:12px; align-items:flex-start; flex:1; min-width:0;">
+                    <span class="speaker-pill">${line.sp}</span>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:20px; font-weight:600; color:var(--stone-900); line-height:1.7;">
+                        ${highlightVocabWords(line.tc)}
+                      </div>
+                      ${
+                        readingRuby === "pinyin"
+                          ? `<div style="font-size:13px; font-weight:700; color:var(--jade-700); margin-top:4px;">${line.py}</div>`
+                          : readingRuby === "zhuyin"
+                          ? `<div style="font-size:13px; font-weight:700; color:var(--vermilion-600); margin-top:4px;">${line.zy}</div>`
+                          : ""
+                      }
+                      ${readingEnglish ? `<div style="font-size:13px; color:var(--stone-600); margin-top:4px;">${line.en}</div>` : ""}
+                    </div>
+                  </div>
+                  <button class="btn btn-jade-soft" style="padding:8px 12px; flex-shrink:0;" onclick="speak('${line.tc}')" title="Listen">🔊</button>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function highlightVocabWords(text) {
+      const allWords = LESSONS.flatMap(l => l.vocab).sort((a, b) => b.tc.length - a.tc.length);
+      let out = text;
+      const tokens = [];
+      allWords.forEach((w, idx) => {
+        if (w.tc && out.includes(w.tc)) {
+          const mark = `@@W${idx}@@`;
+          out = out.split(w.tc).join(mark);
+          tokens.push({
+            mark,
+            html: `<span class="clickable-word" onclick="openWordPopup('${w.id}')">${w.tc}</span>`
+          });
+        }
+      });
+      tokens.forEach(t => {
+        out = out.split(t.mark).join(t.html);
+      });
+      return out;
+    }
+
+    function openWordPopup(wordId) {
+      const w = LESSONS.flatMap(l => l.vocab).find(x => x.id === wordId);
+      if (!w) return;
+      speak(w.tc);
+      const modal = document.getElementById("wordModal");
+      const content = document.getElementById("wordModalContent");
+      content.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="background:var(--jade-100); color:var(--jade-800); font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">${w.pos}</span>
+            <span style="font-size:12px; color:var(--stone-400);">Lesson ${w.id.split("-")[0]}</span>
+          </div>
+          <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:36px; font-weight:900;">${w.tc}</span>
+            <span style="font-size:18px; font-weight:700; color:var(--jade-600);">${w.py}</span>
+            <span style="font-size:14px; color:var(--vermilion-600);">${w.zy}</span>
+          </div>
+          <div style="font-size:16px; font-weight:800; color:var(--stone-800);">${w.en}</div>
+          <div style="background:var(--bg-cream); padding:12px; border-radius:12px; font-size:13px;">
+            <div style="font-size:15px; font-weight:800;">${w.exTC}</div>
+            <div style="color:var(--jade-700); margin-top:2px;">${w.exPY}</div>
+            <div style="color:var(--stone-600); margin-top:2px;">${w.exEN}</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn btn-jade" style="flex:1;" onclick="speak('${w.tc}')">🔊 Word</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="speak('${w.exTC}')">🔊 Example</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function setReadingRuby(mode) { readingRuby = mode; renderModule(); }
+    function toggleReadingEn() { readingEnglish = !readingEnglish; renderModule(); }
+    function speakPassage() {
+      const txt = getLesson().reading.lines.map(l => l.tc).join("。");
+      speak(txt);
+    }
+
+    // --- TAB 4: SENTENCE BUILDER & GRAMMAR ---
+    function renderGrammar(root) {
+      const lesson = getLesson();
+      lesson.sentences.forEach((s, idx) => {
+        const key = `${lesson.id}-${idx}`;
+        if (!builderState[key]) {
+          builderState[key] = {
+            selected: [],
+            pool: shuffle(s.tiles.map((t, i) => ({ id: i, text: t }))),
+            status: "idle"
+          };
+        }
+      });
+
+      root.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="panel">
+            <h2 style="font-size:18px; font-weight:900; margin-bottom:4px;">Key Grammar Patterns (核心語法解析)</h2>
+            <p style="font-size:12px; color:var(--stone-500); margin-bottom:14px;">Sentence structures from 時代華語 Modern Chinese 1.</p>
+            <div class="grammar-grid">
+              ${lesson.grammar
+                .map(
+                  (g, i) => `
+                <div style="background:var(--bg-ivory); border:1px solid var(--stone-200); border-radius:16px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+                  <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--jade-700); margin-bottom:4px;">PATTERN ${i + 1}</div>
+                    <div style="background:#fff; border:1px solid var(--stone-200); padding:10px 12px; border-radius:10px; font-size:14px; font-weight:800;">${g.pattern}</div>
+                    <p style="font-size:12px; color:var(--stone-600); margin-top:8px;">${g.exp}</p>
+                  </div>
+                  <div style="background:var(--jade-50); border:1px solid var(--jade-200); padding:10px 12px; border-radius:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                      <strong style="font-size:14px; color:var(--jade-900);">${g.exTC}</strong>
+                      <button class="btn btn-outline" style="padding:3px 8px; font-size:11px;" onclick="speak('${g.exTC}')">🔊</button>
+                    </div>
+                    <div style="font-size:12px; color:var(--stone-600); margin-top:4px;">${g.exEN}</div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size:18px; font-weight:900; margin-bottom:4px;">Interactive Sentence Builder (重組造句練習)</h2>
+            <p style="font-size:12px; color:var(--stone-500); margin-bottom:14px;">Click the scrambled tiles in the correct Mandarin word order.</p>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              ${lesson.sentences
+                .map((s, idx) => {
+                  const key = `${lesson.id}-${idx}`;
+                  const st = builderState[key];
+                  return `
+                  <div class="sentence-box ${st.status === "correct" ? "correct" : st.status === "wrong" ? "wrong" : ""}">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+                      <div>
+                        <span style="font-size:11px; font-weight:800; color:var(--jade-700);">SENTENCE #${idx + 1}</span>
+                        <div style="font-size:15px; font-weight:800;">"${s.en}"</div>
+                      </div>
+                      <span style="font-size:12px; color:var(--stone-500);">💡 Hint: ${s.hint}</span>
+                    </div>
+
+                    <div class="dropzone">
+                      ${
+                        st.selected.length === 0
+                          ? `<span style="font-size:12px; color:var(--stone-400);">Tap tiles below to assemble sentence...</span>`
+                          : st.selected
+                              .map(
+                                (tile, sIdx) => `<button class="tile-chip tile-selected" onclick="removeTile('${key}', ${sIdx})">${tile.text}</button>`
+                              )
+                              .join("")
+                      }
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                      ${st.pool
+                        .map(
+                          (tile, pIdx) => `<button class="tile-chip tile-pool" onclick="pickTile('${key}', ${pIdx})">${tile.text}</button>`
+                        )
+                        .join("")}
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                      <div style="display:flex; gap:8px;">
+                        <button class="btn btn-jade" onclick="verifySentence('${key}', ${idx})">Check Answer ✓</button>
+                        <button class="btn btn-outline" onclick="resetBuilder('${key}', ${idx})">Reset ↺</button>
+                      </div>
+                      ${
+                        st.status === "correct"
+                          ? `<div style="display:flex; align-items:center; gap:8px; color:var(--emerald-700); font-size:13px; font-weight:800;">
+                              <span>🎉 Correct! ${s.ans}</span>
+                              <button class="btn btn-jade" style="padding:4px 10px; font-size:12px;" onclick="speak('${s.ans}')">🔊 Listen</button>
+                            </div>`
+                          : st.status === "wrong"
+                          ? `<span style="color:var(--vermilion-600); font-size:12px; font-weight:800;">Not quite right — check word order and try again!</span>`
+                          : ""
+                      }
+                    </div>
+                  </div>
+                `;
+                })
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickTile(key, pIdx) {
+      const st = builderState[key];
+      const [item] = st.pool.splice(pIdx, 1);
+      st.selected.push(item);
+      st.status = "idle";
+      renderModule();
+    }
+
+    function removeTile(key, sIdx) {
+      const st = builderState[key];
+      const [item] = st.selected.splice(sIdx, 1);
+      st.pool.push(item);
+      st.status = "idle";
+      renderModule();
+    }
+
+    function resetBuilder(key, idx) {
+      const s = getLesson().sentences[idx];
+      builderState[key] = {
+        selected: [],
+        pool: shuffle(s.tiles.map((t, i) => ({ id: i, text: t }))),
+        status: "idle"
+      };
+      renderModule();
+    }
+
+    function verifySentence(key, idx) {
+      const st = builderState[key];
+      const s = getLesson().sentences[idx];
+      const built = st.selected.map(t => t.text).join("");
+      if (built === s.ans) {
+        st.status = "correct";
+        speak(s.ans);
+        if (!state.sentences[key]) {
+          state.sentences[key] = true;
+          awardXP(20, "Sentence Built!");
+        }
+      } else {
+        st.status = "wrong";
+      }
+      renderModule();
+    }
+
+    // --- TAB 5: QUIZ ARENA ---
+    function startQuiz(mode) {
+      const lesson = getLesson();
+      const allWords = LESSONS.flatMap(l => l.vocab);
+      const pool = shuffle([...lesson.vocab]);
+      const questions = [];
+
+      if (mode === "listening") {
+        pool.slice(0, 6).forEach(w => {
+          const distractors = shuffle(allWords.filter(x => x.id !== w.id)).slice(0, 3);
+          questions.push({
+            prompt: "🔊 Listen to the Taiwan Mandarin audio and select the matching word:",
+            audio: w.tc,
+            options: shuffle([w, ...distractors]).map(x => ({ label: `${x.tc} — ${x.en}`, val: x.id })),
+            ans: w.id,
+            exp: `${w.tc} (${w.py} / ${w.zy}) = ${w.en}`
+          });
+        });
+      } else if (mode === "matching") {
+        pool.slice(0, 6).forEach((w, i) => {
+          const askEn = i % 2 === 0;
+          const distractors = shuffle(allWords.filter(x => x.id !== w.id)).slice(0, 3);
+          questions.push({
+            prompt: askEn
+              ? `What is the English meaning of 「${w.tc}」 (${w.py})?`
+              : `Which Traditional Chinese term means "${w.en}"?`,
+            audio: w.tc,
+            options: shuffle([w, ...distractors]).map(x => ({
+              label: askEn ? x.en : `${x.tc} (${x.py})`,
+              val: x.id
+            })),
+            ans: w.id,
+            exp: `${w.tc} (${w.py}) = ${w.en}`
+          });
+        });
+      } else {
+        const grammarBank = [
+          { q: "我想買兩___中文書。(Measure word for books)", opts: ["本", "枝", "杯", "件"], ans: "本", exp: "本 is the measure word for books." },
+          { q: "請給我一___熱咖啡。(Measure word for cups)", opts: ["杯", "本", "枝", "碗"], ans: "杯", exp: "杯 is used for cups and glasses." },
+          { q: "他買了一___很漂亮的筆。(Measure word for pens)", opts: ["枝", "本", "件", "碗"], ans: "枝", exp: "枝 is used for stick-like items like pens." },
+          { q: "你要喝咖啡___茶？(Choice question 'or')", opts: ["還是", "或者", "因為", "所以"], ans: "還是", exp: "還是 is used in alternative choice questions." },
+          { q: "我今天下午___課。(Negation of 有)", opts: ["沒有", "不有", "不是", "沒是"], ans: "沒有", exp: "有 is always negated with 沒 (沒有)." },
+          { q: "台北的冬天___高雄冷。(Comparative particle)", opts: ["比", "離", "從", "跟"], ans: "比", exp: "A + 比 + B + Adjective expresses comparison." }
+        ];
+        shuffle(grammarBank).forEach(item => {
+          questions.push({
+            prompt: item.q,
+            audio: item.q.split("(")[0].replace("___", item.ans),
+            options: shuffle(item.opts).map(o => ({ label: o, val: o })),
+            ans: item.ans,
+            exp: item.exp
+          });
+        });
+      }
+
+      quizState = {
+        mode,
+        questions,
+        idx: 0,
+        score: 0,
+        combo: 0,
+        hearts: 3,
+        chosen: null,
+        answered: false,
+        done: false
+      };
+      renderModule();
+      if (questions[0] && questions[0].audio) {
+        setTimeout(() => speak(questions[0].audio), 200);
+      }
+    }
+
+    function renderQuiz(root) {
+      if (!quizState) {
+        const lesson = getLesson();
+        root.innerHTML = `
+          <div class="panel" style="padding:28px;">
+            <div style="text-align:center; max-width:520px; margin:0 auto 24px;">
+              <span style="background:var(--vermilion-50); color:var(--vermilion-600); font-size:12px; font-weight:800; padding:4px 12px; border-radius:999px;">🏆 Gamified Quiz Arena</span>
+              <h2 style="font-size:24px; font-weight:900; margin-top:8px;">Choose Your Challenge Mode</h2>
+              <p style="font-size:13px; color:var(--stone-500); margin-top:4px;">Earn XP, build combos, and certify <strong>${lesson.titleTC}</strong>.</p>
+            </div>
+
+            <div class="quiz-mode-grid">
+              <button class="quiz-mode-card" style="background:var(--jade-50); border-color:var(--jade-200);" onclick="startQuiz('listening')">
+                <div style="font-size:32px;">🎧</div>
+                <div>
+                  <div style="font-size:18px; font-weight:900;">聽力辨音挑戰</div>
+                  <div style="font-size:12px; font-weight:800; color:var(--jade-700);">Listening Audio Quiz</div>
+                  <p style="font-size:12px; color:var(--stone-600); margin-top:6px;">Listen to zh-TW speech and identify the matching characters and English meaning.</p>
+                </div>
+                <div style="font-size:12px; font-weight:800; color:var(--jade-700);">Start Listening Quiz →</div>
+              </button>
+
+              <button class="quiz-mode-card" style="background:#FFFBEB; border-color:#FDE68A;" onclick="startQuiz('matching')">
+                <div style="font-size:32px;">🃏</div>
+                <div>
+                  <div style="font-size:18px; font-weight:900;">生詞配對闖關</div>
+                  <div style="font-size:12px; font-weight:800; color:var(--amber-600);">Meaning &amp; Character Match</div>
+                  <p style="font-size:12px; color:var(--stone-600); margin-top:6px;">Test your recall of Traditional characters, Pinyin tones, and definitions.</p>
+                </div>
+                <div style="font-size:12px; font-weight:800; color:var(--amber-600);">Start Vocab Match →</div>
+              </button>
+
+              <button class="quiz-mode-card" style="background:var(--vermilion-50); border-color:var(--vermilion-100);" onclick="startQuiz('grammar')">
+                <div style="font-size:32px;">✍️</div>
+                <div>
+                  <div style="font-size:18px; font-weight:900;">語法與量詞填空</div>
+                  <div style="font-size:12px; font-weight:800; color:var(--vermilion-600);">Grammar &amp; Measure Words</div>
+                  <p style="font-size:12px; color:var(--stone-600); margin-top:6px;">Practice measure words (本, 杯, 枝) and key Mandarin grammar patterns.</p>
+                </div>
+                <div style="font-size:12px; font-weight:800; color:var(--vermilion-600);">Start Grammar Quiz →</div>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (quizState.done) {
+        const total = quizState.questions.length;
+        const pct = Math.round((quizState.score / total) * 100);
+        const passed = pct >= 70 && quizState.hearts > 0;
+        root.innerHTML = `
+          <div class="panel" style="max-width:480px; margin:0 auto; text-align:center; padding:32px; display:flex; flex-direction:column; gap:16px;">
+            <div style="font-size:56px;">${passed ? "🎉" : "💪"}</div>
+            <div>
+              <h2 style="font-size:24px; font-weight:900;">${passed ? "太棒了！Quiz Passed!" : "加油！Keep Practicing!"}</h2>
+              <p style="font-size:14px; color:var(--stone-600); margin-top:4px;">Score: <strong>${quizState.score} / ${total}</strong> (${pct}%)</p>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; background:var(--bg-cream); padding:14px; border-radius:14px;">
+              <div>
+                <div style="font-size:11px; color:var(--stone-500);">Accuracy</div>
+                <div style="font-size:18px; font-weight:900; color:var(--jade-700);">${pct}%</div>
+              </div>
+              <div>
+                <div style="font-size:11px; color:var(--stone-500);">Hearts</div>
+                <div style="font-size:18px; font-weight:900;">${"❤️".repeat(quizState.hearts) || "0"}</div>
+              </div>
+              <div>
+                <div style="font-size:11px; color:var(--stone-500);">XP Gained</div>
+                <div style="font-size:18px; font-weight:900; color:var(--amber-600);">+${quizState.score * 15}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-jade" style="flex:1;" onclick="startQuiz('${quizState.mode}')">Play Again ↻</button>
+              <button class="btn btn-outline" style="flex:1;" onclick="quizState = null; renderModule();">All Modes</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizState.questions[quizState.idx];
+      const barPct = ((quizState.idx + 1) / quizState.questions.length) * 100;
+
+      root.innerHTML = `
+        <div class="panel" style="max-width:640px; margin:0 auto; display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <button style="font-size:12px; font-weight:800; color:var(--stone-500);" onclick="quizState = null; renderModule();">✕ Quit</button>
+            <div class="progress-track" style="flex:1;">
+              <div class="progress-fill" style="width:${barPct}%;"></div>
+            </div>
+            <div style="font-size:12px; font-weight:800;">
+              ${quizState.combo >= 2 ? `<span style="background:var(--amber-100); color:var(--amber-600); padding:2px 8px; border-radius:999px; margin-right:6px;">🔥 ${quizState.combo}x</span>` : ""}
+              <span>${"❤️".repeat(quizState.hearts)}${"🤍".repeat(3 - quizState.hearts)}</span>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-ivory); border:1px solid var(--stone-200); border-radius:18px; padding:20px; text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:var(--stone-400); margin-bottom:6px;">QUESTION ${quizState.idx + 1} OF ${quizState.questions.length}</div>
+            <div style="font-size:18px; font-weight:800; color:var(--stone-900); margin-bottom:12px;">${q.prompt}</div>
+            ${q.audio ? `<button class="btn btn-jade" onclick="speak('${q.audio}')">🔊 Play Audio</button>` : ""}
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${q.options
+              .map(opt => {
+                let cls = "quiz-option";
+                if (quizState.answered) {
+                  if (opt.val === q.ans) cls += " opt-correct";
+                  else if (opt.val === quizState.chosen) cls += " opt-wrong";
+                }
+                return `
+                <button class="${cls}" ${quizState.answered ? "disabled" : ""} onclick="submitQuizAns('${escapeAttr(opt.val)}')">
+                  <span>${opt.label}</span>
+                  <span>${quizState.answered && opt.val === q.ans ? "✅" : quizState.answered && opt.val === quizState.chosen ? "❌" : ""}</span>
+                </button>
+              `;
+              })
+              .join("")}
+          </div>
+
+          ${
+            quizState.answered
+              ? `
+            <div style="background:var(--jade-50); border:1px solid var(--jade-200); border-radius:14px; padding:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="font-size:12px; color:var(--jade-900);"><strong>Explanation:</strong> ${q.exp}</div>
+              <button class="btn btn-jade" onclick="advanceQuiz()">
+                ${quizState.idx + 1 >= quizState.questions.length || quizState.hearts <= 0 ? "Finish Quiz 🏆" : "Next →"}
+              </button>
+            </div>
+          `
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function submitQuizAns(val) {
+      if (!quizState || quizState.answered) return;
+      const q = quizState.questions[quizState.idx];
+      quizState.answered = true;
+      quizState.chosen = val;
+      if (val === q.ans) {
+        quizState.score += 1;
+        quizState.combo += 1;
+        awardXP(15 + quizState.combo * 2);
+      } else {
+        quizState.combo = 0;
+        quizState.hearts = Math.max(0, quizState.hearts - 1);
+      }
+      renderModule();
+    }
+
+    function advanceQuiz() {
+      if (!quizState) return;
+      if (quizState.idx + 1 >= quizState.questions.length || quizState.hearts <= 0) {
+        quizState.done = true;
+        const pct = Math.round((quizState.score / quizState.questions.length) * 100);
+        if (pct >= 70 && quizState.hearts > 0 && currentLessonId !== "all") {
+          state.quizzes[currentLessonId] = true;
+          saveState();
+        }
+      } else {
+        quizState.idx += 1;
+        quizState.answered = false;
+        quizState.chosen = null;
+        const nextQ = quizState.questions[quizState.idx];
+        if (nextQ && nextQ.audio) setTimeout(() => speak(nextQ.audio), 200);
+      }
+      renderModule();
+    }
+
+    // --- TAB 6: PROGRESS TRACKER ---
+    function renderProgress(root) {
+      const stats = getGlobalStats();
+      root.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div style="font-size:11px; font-weight:800; color:var(--stone-400);">OVERALL MASTERY</div>
+              <div style="font-size:28px; font-weight:900; color:var(--jade-700); margin-top:4px;">${stats.pct}%</div>
+              <div style="font-size:12px; color:var(--stone-500);">${stats.masteredCount} / ${stats.total} words</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:11px; font-weight:800; color:var(--stone-400);">TOTAL XP &amp; LEVEL</div>
+              <div style="font-size:28px; font-weight:900; color:var(--amber-600); margin-top:4px;">⭐ ${state.xp}</div>
+              <div style="font-size:12px; color:var(--stone-500);">Level ${stats.level} Learner</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:11px; font-weight:800; color:var(--stone-400);">STUDY STREAK</div>
+              <div style="font-size:28px; font-weight:900; color:var(--vermilion-600); margin-top:4px;">🔥 ${state.streak}</div>
+              <div style="font-size:12px; color:var(--stone-500);">Consecutive days</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:11px; font-weight:800; color:var(--stone-400);">QUIZZES PASSED</div>
+              <div style="font-size:28px; font-weight:900; color:var(--emerald-700); margin-top:4px;">🏆 ${stats.quizzesCount} / 15</div>
+              <div style="font-size:12px; color:var(--stone-500);">Lessons certified</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:18px; font-weight:900;">Lessons 1–15 Progress Overview</h2>
+                <p style="font-size:12px; color:var(--stone-500);">Click any lesson to open its vocabulary flashcards.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-jade-soft" onclick="copyProgressBackup()">📋 Export Progress</button>
+                <button class="btn btn-outline" style="color:var(--vermilion-600);" onclick="toggleResetBox(true)">Reset Progress</button>
+              </div>
+            </div>
+
+            <div id="resetBox" style="display:none; background:var(--vermilion-50); border:1px solid var(--vermilion-100); border-radius:12px; padding:12px 16px; margin-bottom:14px; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800; color:var(--vermilion-600);">Reset all mastered words, XP, and quiz badges?</span>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-vermilion" style="padding:6px 12px; font-size:12px;" onclick="doResetProgress()">Yes, Reset</button>
+                <button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="toggleResetBox(false)">Cancel</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${LESSONS.map(l => {
+                const pct = getMasteryPct(l);
+                const passed = !!state.quizzes[l.id];
+                return `
+                  <div onclick="selectLesson(${l.id}); switchTab('vocab');" style="cursor:pointer; background:var(--bg-ivory); border:1px solid var(--stone-200); border-radius:12px; padding:12px 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <span style="background:var(--jade-100); color:var(--jade-800); font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">第 ${l.id} 課</span>
+                      <strong style="font-size:14px;">${l.titleTC}</strong>
+                      <span style="font-size:12px; color:var(--stone-500);">${l.titleEN}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <span style="font-size:12px; font-weight:700; color:${passed ? "var(--emerald-700)" : "var(--stone-400)"};">${passed ? "✅ Passed" : "Pending"}</span>
+                      <div class="progress-track" style="width:110px;">
+                        <div class="progress-fill" style="width:${pct}%;"></div>
+                      </div>
+                      <span style="font-size:12px; font-weight:800; width:36px; text-align:right;">${pct}%</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyProgressBackup() {
+      const ta = document.createElement("textarea");
+      ta.value = JSON.stringify(state);
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Progress JSON copied to clipboard!");
+      } catch (e) {
+        showToast("Could not copy progress.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleResetBox(show) {
+      const el = document.getElementById("resetBox");
+      if (el) el.style.display = show ? "flex" : "none";
+    }
+
+    function doResetProgress() {
+      state = { ...defaultState, mastered: {}, quizzes: {}, sentences: {} };
+      saveState();
+      renderModule();
+      showToast("All learning progress reset.");
+    }
+
+    // =========================================================================
+    // 7. HELPERS & BOOTSTRAP
+    // =========================================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function closeDrawer() {
+      document.getElementById("lessonSidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.remove("open");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncHeaderHeight();
+      window.addEventListener("resize", syncHeaderHeight);
+
+      document.getElementById("menuToggleBtn").addEventListener("click", () => {
+        document.getElementById("lessonSidebar").classList.toggle("open");
+        document.getElementById("sidebarBackdrop").classList.toggle("open");
+      });
+
+      document.getElementById("sidebarBackdrop").addEventListener("click", closeDrawer);
+
+      document.getElementById("speedNormalBtn").addEventListener("click", () => {
+        speechRate = 1.0;
+        document.getElementById("speedNormalBtn").classList.add("active");
+        document.getElementById("speedSlowBtn").classList.remove("active");
+        showToast("Audio speed: 1.0x Normal");
+      });
+
+      document.getElementById("speedSlowBtn").addEventListener("click", () => {
+        speechRate = 0.65;
+        document.getElementById("speedSlowBtn").classList.add("active");
+        document.getElementById("speedNormalBtn").classList.remove("active");
+        showToast("Audio speed: 0.65x Slow");
+      });
+
+      document.getElementById("listenTitleBtn").addEventListener("click", () => {
+        speak(getLesson().titleTC);
+      });
+
+      document.getElementById("quickQuizBtn").addEventListener("click", () => {
+        switchTab("quiz");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("wordModal").classList.remove("open");
+      });
+
+      document.getElementById("wordModal").addEventListener("click", e => {
+        if (e.target.id === "wordModal") {
+          document.getElementById("wordModal").classList.remove("open");
+        }
+      });
+
+      updateHUD();
+      renderSidebar();
+      renderModule();
+    });
+  </script>
+</body>
+</html>
